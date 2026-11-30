@@ -257,12 +257,13 @@ function renderPage(page: PageDefinition) {
           <header>
             <h1>${esc(page.heading)}</h1>
           </header>
+          <nav aria-label="Navegación principal"><a href="/">Inicio</a> · <a href="/servicios.html">Servicios</a> · <a href="/destinos.html">Destinos</a> · <a href="/nosotros.html">Nosotros</a></nav>
           ${page.kind === 'home' ? '<div class="hero-lcp-slot" style="width:100%;max-width:32rem;aspect-ratio:4/3;margin:1rem auto;background:#f1f3f5;border-radius:1rem;" aria-hidden="true"></div>' : ''}
           <p>${esc(page.intro)}</p>
           ${bodyDetail}
           ${faqHtml}
           <footer>
-            <p><strong>Mudanzas Miranda</strong> · Armada Argentina 584, Godoy Cruz, Mendoza · +54 9 261 513-0910 · info@mudanzasmiranda.com.ar</p>
+            <address><strong>Mudanzas Miranda</strong> · Godoy Cruz, Mendoza · <a href="tel:+5492615130910">+54 261 513-0910</a> · <a href="mailto:info@mudanzasmiranda.com.ar">info@mudanzasmiranda.com.ar</a></address>
           </footer>
         </article>
       </main>

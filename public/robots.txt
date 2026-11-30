@@ -9,4 +9,7 @@ Disallow: /cgi-bin/
 Disallow: /.well-known/admin/
 
 # Point to the canonical sitemap (unified)
+# LLM discovery
+# Public machine-readable business summary: /llms.txt
+
 Sitemap: https://www.mudanzasmiranda.com.ar/sitemap.xml
