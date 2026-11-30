@@ -48,6 +48,34 @@ export default function ServicesPage({ handleNavigation }: ServicesPageProps) {
         </div>
       </section>
 
+      <section className="bg-background py-12 sm:py-16" aria-labelledby="services-comparison-title">
+        <div className="mx-auto max-w-7xl space-y-5 px-4 sm:px-6 lg:px-8">
+          <div className="max-w-3xl space-y-2">
+            <h2 id="services-comparison-title" className="text-2xl font-serif font-bold text-ink">Comparación rápida de servicios</h2>
+            <p className="text-sm leading-relaxed text-ink-secondary">Revisá las modalidades disponibles y consultá cuál se adapta al traslado que necesitás.</p>
+          </div>
+          <div role="region" aria-label="Tabla comparativa de servicios" tabIndex={0} className="overflow-x-auto rounded-2xl border border-line bg-surface">
+            <table className="w-full min-w-[40rem] border-collapse text-left text-sm">
+              <caption className="sr-only">Servicios de Mudanzas Miranda y descripción de cada modalidad</caption>
+              <thead className="bg-background-soft text-ink">
+                <tr>
+                  <th scope="col" className="px-5 py-3 font-bold">Servicio</th>
+                  <th scope="col" className="px-5 py-3 font-bold">Descripción</th>
+                </tr>
+              </thead>
+              <tbody>
+                {services.map((service) => (
+                  <tr key={service.id} className="border-t border-line align-top">
+                    <th scope="row" className="px-5 py-4 font-semibold text-ink">{service.title}</th>
+                    <td className="px-5 py-4 leading-relaxed text-ink-secondary">{service.description}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
       {/* Services Grid */}
       <section className="py-20 bg-background-soft">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

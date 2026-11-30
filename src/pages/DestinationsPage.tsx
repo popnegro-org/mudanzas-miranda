@@ -8,13 +8,17 @@ interface DestinationsPageProps {
 }
 
 const REGION_META: Record<string, { icon: typeof MapPin; description: string }> = {
-  'Gran Mendoza': { icon: Building, description: 'Cobertura capilar en los seis departamentos del oasis metropolitano, con tiempos de respuesta inmediatos.' },
-  'Zona Este y Valle de Uco': { icon: Mountain, description: 'Traslados coordinados a San Martín, Junín, Rivadavia y todo el Valle de Uco con embalaje reforzado para rutas.' },
-  'Sur de Mendoza': { icon: Truck, description: 'Conectamos San Rafael, General Alvear y Malargüe con el resto del país mediante flota preparada para larga distancia.' },
+  'Gran Mendoza': { icon: Building, description: 'Servicios de mudanzas y traslados en localidades del área metropolitana de Mendoza.' },
+  'Zona Este y Valle de Uco': { icon: Mountain, description: 'Traslados coordinados hacia localidades de la Zona Este y el Valle de Uco.' },
+  'Sur de Mendoza': { icon: Truck, description: 'Traslados desde y hacia localidades del sur de Mendoza y conexiones por rutas nacionales.' },
 };
 
 export default function DestinationsPage({ handleNavigation }: DestinationsPageProps) {
   const regions = Array.from(new Set(destinations.map((d) => d.region)));
+  const coverageRows = regions.map((region) => ({
+    region,
+    localities: destinations.filter((destination) => destination.region === region).map((destination) => destination.name).join(', '),
+  }));
 
   return (
     <motion.div
@@ -47,8 +51,44 @@ export default function DestinationsPage({ handleNavigation }: DestinationsPageP
             Zonas de Cobertura y Destinos
           </h1>
           <p className="text-base sm:text-lg text-ink-secondary leading-relaxed max-w-3xl mx-auto">
-            Llegamos a cada rincón de la provincia de Mendoza y conectamos la región con traslados interprovinciales a todo el país. Conocé nuestras zonas prioritarias de atención.
+            La base operativa está en Godoy Cruz. Atendemos Gran Mendoza y coordinamos traslados por la provincia y rutas nacionales con salidas semanales.
           </p>
+        </div>
+      </section>
+
+      <section className="bg-background py-12 sm:py-16" aria-labelledby="coverage-summary-title">
+        <div className="mx-auto max-w-7xl space-y-5 px-4 sm:px-6 lg:px-8">
+          <div className="max-w-3xl space-y-2">
+            <h2 id="coverage-summary-title" className="text-2xl font-serif font-bold text-ink">Cobertura por zona</h2>
+            <p className="text-sm leading-relaxed text-ink-secondary">Base operativa en Godoy Cruz, Mendoza; atención en Gran Mendoza y traslados interprovinciales por rutas nacionales.</p>
+          </div>
+          <div role="region" aria-label="Tabla de cobertura por zona" tabIndex={0} className="overflow-x-auto rounded-2xl border border-line bg-surface">
+            <table className="w-full min-w-[36rem] border-collapse text-left text-sm">
+              <caption className="sr-only">Zonas y localidades con información de cobertura de Mudanzas Miranda</caption>
+              <thead className="bg-background-soft text-ink">
+                <tr>
+                  <th scope="col" className="px-5 py-3 font-bold">Zona</th>
+                  <th scope="col" className="px-5 py-3 font-bold">Localidades</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr className="border-t border-line align-top">
+                  <th scope="row" className="px-5 py-4 font-semibold text-ink">Base operativa</th>
+                  <td className="px-5 py-4 leading-relaxed text-ink-secondary">Godoy Cruz, Mendoza</td>
+                </tr>
+                {coverageRows.map((row) => (
+                  <tr key={row.region} className="border-t border-line align-top">
+                    <th scope="row" className="px-5 py-4 font-semibold text-ink">{row.region}</th>
+                    <td className="px-5 py-4 leading-relaxed text-ink-secondary">{row.localities}</td>
+                  </tr>
+                ))}
+                <tr className="border-t border-line align-top">
+                  <th scope="row" className="px-5 py-4 font-semibold text-ink">Rutas nacionales</th>
+                  <td className="px-5 py-4 leading-relaxed text-ink-secondary">Traslados interprovinciales con salidas semanales</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
         </div>
       </section>
 

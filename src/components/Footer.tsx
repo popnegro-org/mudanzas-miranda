@@ -61,7 +61,7 @@ export default function Footer({ destinations, onNavigate }: FooterProps) {
               <MapPin className="w-4 h-4 text-brand shrink-0 mt-1" aria-hidden="true" />
               <a href="https://maps.google.com/?q=Armada+Argentina+584,+Mendoza,+Argentina" target="_blank" rel="noopener noreferrer" className="text-ink-tertiary hover:text-brand transition-colors leading-relaxed">Armada Argentina 584, Mendoza, Argentina</a>
             </div>
-            <div className="flex items-center gap-2"><Phone className="w-4 h-4 text-brand shrink-0" aria-hidden="true" /><a href="tel:+5492615130910" className="text-ink-tertiary hover:text-brand transition-colors font-medium">+54 9 261 513-0910</a></div>
+            <div className="flex items-center gap-2"><Phone className="w-4 h-4 text-brand shrink-0" aria-hidden="true" /><a href="tel:+542615130910" className="text-ink-tertiary hover:text-brand transition-colors font-medium">+54 261 513-0910</a></div>
             <div className="flex items-center gap-2"><Mail className="w-4 h-4 text-brand shrink-0" aria-hidden="true" /><a href="mailto:info@mudanzasmiranda.com.ar" className="text-ink-tertiary hover:text-brand transition-colors">info@mudanzasmiranda.com.ar</a></div>
           </address>
         </section>

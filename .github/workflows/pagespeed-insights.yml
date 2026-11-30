@@ -73,7 +73,7 @@ jobs:
           --output-path=/tmp/lighthouse-desktop.json
           --quiet
 
-      - name: Enforce performance threshold
+      - name: Enforce Lighthouse quality thresholds
         run: |
           node scripts/assert-lighthouse-score.mjs /tmp/lighthouse-mobile.json mobile 70
           node scripts/assert-lighthouse-score.mjs /tmp/lighthouse-desktop.json desktop 70

@@ -1,15 +1,16 @@
 import React from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { Award, Truck, ShieldCheck, Phone, Clock, Home, Building, Users, Package, Warehouse, CheckCircle2 } from 'lucide-react';
+import { Award, Truck, ShieldCheck, Phone, Clock, Home, Building, Users, Package, Warehouse, CheckCircle2, type LucideIcon } from 'lucide-react';
 import { services, faqs, testimonials } from '../data/staticData';
 import { servicePages } from '../data/seoPages';
+import { trackEvent } from '../lib/analytics';
 import { destinations } from '../data/destinations';
 import FormSection from '../components/FormSection';
 import FleetShowcase from '../components/FleetShowcase';
 import PageFaq from '../components/PageFaq';
 import { getServiceFaqs } from '../data/serviceFaqs';
 
-const IconMap: Record<string, React.ComponentType<any>> = { Home, Building, Users, Package, Warehouse, Truck };
+const IconMap: Record<string, LucideIcon> = { Home, Building, Users, Package, Warehouse, Truck };
 
 interface ServicePageProps { currentService: (typeof servicePages)[number]; activePage: string; handleNavigation: (slug: string) => void; }
 export default function ServicePage({ currentService, activePage, handleNavigation }: ServicePageProps) {
@@ -57,7 +58,7 @@ export default function ServicePage({ currentService, activePage, handleNavigati
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <a href="#form" className="w-full sm:w-auto flex items-center justify-center gap-2 bg-brand hover:bg-brand-dark text-white font-bold px-8 py-3.5 rounded-2xl shadow-lg shadow-brand/10 cursor-pointer transition-all">Reservar / Cotizar Online</a>
-            <a href={`https://wa.me/5492615130910?text=Hola%20Mudanzas%20Miranda,%20quiero%20cotizar%20un%20servicio%20de%20${encodeURIComponent(currentService.name)}`} target="_blank" rel="noopener noreferrer" className="w-full sm:w-auto flex items-center justify-center gap-2 border border-line bg-surface hover:bg-background-soft text-ink font-semibold px-8 py-3.5 rounded-2xl cursor-pointer transition-all">
+            <a href={`https://wa.me/542615130910?text=Hola%20Mudanzas%20Miranda,%20quiero%20cotizar%20un%20servicio%20de%20${encodeURIComponent(currentService.name)}`} onClick={() => trackEvent('whatsapp_click', { source: 'service_cta', service: currentService.name })} target="_blank" rel="noopener noreferrer" className="w-full sm:w-auto flex items-center justify-center gap-2 border border-line bg-surface hover:bg-background-soft text-ink font-semibold px-8 py-3.5 rounded-2xl cursor-pointer transition-all">
               <Phone className="w-5 h-5 text-brand" />
               Contactar por Whatsapp
             </a>

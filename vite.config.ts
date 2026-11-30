@@ -2,7 +2,7 @@ import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { defineConfig } from 'vite';
+import { defineConfig, loadEnv, type Plugin } from 'vite';
 import { destinations } from './src/data/destinations.ts';
 import { servicePages } from './src/data/seoPages.ts';
 
@@ -22,16 +22,36 @@ const seoEntryPoints = seoEntryPointPaths.reduce<Record<string, string>>((entrie
   return entries;
 }, {});
 
-export default defineConfig(() => {
+function googleSearchConsolePlugin(verificationToken: string): Plugin {
   return {
-    plugins: [react(), tailwindcss()],
+    name: 'mudanzas-miranda-gsc-verification',
+    transformIndexHtml(html) {
+      if (!verificationToken || html.includes('name="google-site-verification"')) return html;
+      const escapedToken = verificationToken.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
+      return html.replace(
+        '</head>',
+        `    <meta name="google-site-verification" content="${escapedToken}" />\n  </head>`,
+      );
+    },
+  };
+}
+
+export default defineConfig(({ mode }) => {
+  const env = loadEnv(mode, __dirname, 'VITE_');
+
+  return {
+    plugins: [
+      react(),
+      tailwindcss(),
+      googleSearchConsolePlugin(env.VITE_GSC_VERIFICATION?.trim() ?? ''),
+    ],
     resolve: {
       alias: {
         '@': path.resolve(__dirname, '.'),
       },
     },
     build: {
-      // Vite 8: prefer rolldownOptions (rollupOptions still accepted as alias).
+      // Vite 8: prefer rolldownOptions (rollupOptions remains an alias).
       rolldownOptions: {
         input: seoEntryPoints,
         output: {
@@ -45,10 +65,7 @@ export default defineConfig(() => {
       },
     },
     server: {
-      // HMR is disabled in AI Studio via DISABLE_HMR env var.
-      // Do not modify—file watching is disabled to prevent flickering during agent edits.
       hmr: process.env.DISABLE_HMR !== 'true',
-      // Disable file watching when DISABLE_HMR is true to save CPU during agent edits.
       watch: process.env.DISABLE_HMR === 'true' ? null : {},
     },
   };

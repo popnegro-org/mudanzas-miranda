@@ -1,4 +1,5 @@
-import React, { lazy, Suspense } from 'react';
+import React, { lazy, Suspense, useEffect } from 'react';
+import { trackEvent, trackPageView } from './lib/analytics';
 import { destinations } from './data/destinations';
 import { servicePages } from './data/seoPages';
 import { getPageSeo, useAppRouting, useHeroCarousel, useHomePageState } from './app';
@@ -37,6 +38,7 @@ export default function App() {
   );
 
   const handleHeaderCta = () => {
+    trackEvent('quote_start', { source: 'header_cta' });
     const scrollToForm = () => {
       document.getElementById('form')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     };
@@ -48,6 +50,12 @@ export default function App() {
     handleNavigation('');
     window.setTimeout(scrollToForm, 120);
   };
+
+  useEffect(() => {
+    trackPageView(window.location.pathname, pageTitle);
+    if (currentDestination) trackEvent('location_view', { destination: currentDestination.name, slug: currentDestination.slug });
+    if (currentService) trackEvent('service_view', { service: currentService.name, slug: currentService.slug });
+  }, [pageCanonical, pageTitle, currentDestination, currentService]);
 
   return (
     <div className="min-h-screen bg-background text-ink-secondary flex flex-col font-sans selection:bg-brand selection:text-white w-full overflow-x-hidden">
@@ -91,8 +99,8 @@ export default function App() {
         contact={
           <address className="not-italic space-y-2 leading-relaxed">
             <a href="https://maps.google.com/?q=Armada+Argentina+584,+Mendoza,+Argentina" target="_blank" rel="noopener noreferrer" className="block hover:text-brand">Armada Argentina 584, Mendoza, Argentina</a>
-            <a href="tel:+5492615130910" className="block hover:text-brand">+54 9 261 513-0910</a>
-            <a href="mailto:info@mudanzasmiranda.com.ar" className="block hover:text-brand">info@mudanzasmiranda.com.ar</a>
+            <a href="tel:+542615130910" onClick={() => trackEvent('phone_click', { source: 'footer' })} className="block hover:text-brand">+54 261 513-0910</a>
+            <a href="mailto:info@mudanzasmiranda.com.ar" onClick={() => trackEvent('email_click', { source: 'footer' })} className="block hover:text-brand">info@mudanzasmiranda.com.ar</a>
           </address>
         }
         columns={[

@@ -3,6 +3,9 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { destinations } from '../src/data/destinations';
 import { servicePages } from '../src/data/seoPages';
+import { faqs, services } from '../src/data/staticData';
+import { getLocalContent } from '../src/data/localContent';
+import { getServiceFaqs } from '../src/data/serviceFaqs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -21,6 +24,8 @@ interface PageDefinition {
   kind: 'home' | 'about' | 'service' | 'local';
   serviceName?: string;
   destinationName?: string;
+  faqs?: Array<{ question: string; answer: string }>;
+  comparisonTable?: { title: string; caption: string; headers: [string, string]; rows: Array<[string, string]> };
 }
 
 const esc = (value: string) =>
@@ -43,6 +48,7 @@ const pages: PageDefinition[] = [
     intro: 'Mudanzas Miranda es una empresa de mudanzas y traslados en Mendoza. Realizamos mudanzas residenciales, de oficinas, embalaje profesional, mudanzas combinadas y logística integral.',
     detail: 'Atendemos Mendoza y las principales zonas del Gran Mendoza con presupuesto personalizado, coordinación previa y contacto directo.',
     kind: 'home',
+    faqs,
   },
   {
     file: 'nosotros.html',
@@ -58,10 +64,23 @@ const pages: PageDefinition[] = [
     file: 'destinos.html',
     url: canonical('destinos.html'),
     title: 'Zonas de Cobertura y Destinos | Mudanzas Miranda',
-    description: 'Cubrimos toda la provincia de Mendoza con servicios de mudanzas y traslados. Conocé nuestras zonas de cobertura en el Gran Mendoza, Valle de Uco, Zona Este y Sur.',
+    description: 'Mudanzas desde Godoy Cruz y Gran Mendoza hacia destinos provinciales y rutas nacionales. Consultá la cobertura para tu origen y destino.',
     heading: 'Zonas de Cobertura y Destinos',
-    intro: 'Llegamos a cada rincón de la provincia de Mendoza y conectamos la región con traslados interprovinciales a todo el país.',
+    intro: 'La base operativa está en Godoy Cruz. Atendemos Gran Mendoza y coordinamos traslados por la provincia y rutas nacionales con salidas semanales.',
     kind: 'about',
+    comparisonTable: {
+      title: 'Cobertura por zona',
+      caption: 'Base operativa, localidades con información de cobertura y rutas nacionales',
+      headers: ['Zona', 'Localidades y alcance'],
+      rows: [
+        ['Base operativa', 'Godoy Cruz, Mendoza'],
+        ...Array.from(new Set(destinations.map((destination) => destination.region))).map((region) => [
+          region,
+          destinations.filter((destination) => destination.region === region).map((destination) => destination.name).join(', '),
+        ] as [string, string]),
+        ['Rutas nacionales', 'Traslados interprovinciales con salidas semanales'],
+      ],
+    },
   },
   {
     file: 'servicios.html',
@@ -69,8 +88,14 @@ const pages: PageDefinition[] = [
     title: 'Servicios de Mudanzas y Traslados en Mendoza | Mudanzas Miranda',
     description: 'Mudanzas residenciales, traslados de oficinas, embalaje profesional, mudanzas combinadas y logística integral en Mendoza. Conocé todas nuestras soluciones.',
     heading: 'Servicios de Mudanzas y Traslados en Mendoza',
-    intro: 'Diseñamos cada servicio a la medida de tu necesidad. Desde mudanzas residenciales hasta logística corporativa, con más de 20 años de experiencia respaldando cada traslado.',
+    intro: 'Diseñamos cada servicio a la medida de tu necesidad. Desde mudanzas residenciales hasta logística corporativa, con más de 20 años de trayectoria respaldando cada traslado.',
     kind: 'about',
+    comparisonTable: {
+      title: 'Comparación rápida de servicios',
+      caption: 'Servicios de mudanzas y traslados de Mudanzas Miranda',
+      headers: ['Servicio', 'Descripción'],
+      rows: services.map((service) => [service.title, service.description] as [string, string]),
+    },
   },
 ];
 
@@ -85,6 +110,7 @@ for (const service of servicePages) {
     detail: service.detailText,
     kind: 'service',
     serviceName: service.name,
+    faqs: getServiceFaqs(service.slug),
   });
 }
 
@@ -99,6 +125,7 @@ for (const destination of destinations) {
     detail: destination.detailText,
     kind: 'local',
     destinationName: destination.name,
+    faqs: getLocalContent(destination.slug, destination.name).faqs,
   });
 }
 
@@ -113,7 +140,8 @@ function schemaFor(page: PageDefinition) {
       url: SITE_URL,
       logo: `${SITE_URL}/img/brand-dark.png`,
       image: DEFAULT_IMAGE,
-      telephone: '+5492615130910',
+      description: 'Empresa de mudanzas y traslados con base en Godoy Cruz, Mendoza, con más de 20 años de trayectoria, flota propia, seguro de carga incluido y completo, habilitación CNRT, seguimiento satelital, camiones alfombrados y salidas semanales.',
+      telephone: '+542615130910',
       email: 'info@mudanzasmiranda.com.ar',
       address: {
         '@type': 'PostalAddress',
@@ -138,10 +166,12 @@ function schemaFor(page: PageDefinition) {
       ],
       sameAs: ['https://www.instagram.com/mudanzasmiranda/', 'https://www.facebook.com/mudanzasmiranda4'],
       hasMap: 'https://www.google.com/maps/search/?api=1&query=-32.929482,-68.837296',
-      contactPoint: [{ '@type': 'ContactPoint', telephone: '+5492615130910', contactType: 'customer service', areaServed: 'AR', availableLanguage: ['es-AR'] }],
+      contactPoint: [{ '@type': 'ContactPoint', telephone: '+542615130910', contactType: 'customer service', areaServed: 'AR', availableLanguage: ['es-AR'] }],
       areaServed: [
         { '@type': 'AdministrativeArea', name: 'Godoy Cruz, Mendoza, Argentina' },
         { '@type': 'AdministrativeArea', name: 'Mendoza, Argentina' },
+        { '@type': 'AdministrativeArea', name: 'Gran Mendoza, Mendoza, Argentina' },
+        { '@type': 'Country', name: 'Argentina' },
       ],
     },
     {
@@ -172,8 +202,28 @@ function schemaFor(page: PageDefinition) {
       description: page.description,
       url: page.url,
       provider: { '@id': organizationId },
-      areaServed: { '@type': 'AdministrativeArea', name: 'Mendoza, Argentina' },
+      areaServed: [
+        { '@type': 'AdministrativeArea', name: 'Gran Mendoza, Mendoza, Argentina' },
+        { '@type': 'Country', name: 'Argentina' },
+      ],
     });
+  }
+
+  if (page.url === canonical('servicios.html')) {
+    for (const service of servicePages) {
+      graph.push({
+        '@type': 'Service',
+        '@id': `${canonical(`servicios/${service.slug}.html`)}#service`,
+        name: service.name,
+        description: service.description,
+        url: canonical(`servicios/${service.slug}.html`),
+        provider: { '@id': organizationId },
+        areaServed: [
+          { '@type': 'AdministrativeArea', name: 'Gran Mendoza, Mendoza, Argentina' },
+          { '@type': 'Country', name: 'Argentina' },
+        ],
+      });
+    }
   }
 
   if (page.kind === 'local' && page.destinationName) {
@@ -182,6 +232,18 @@ function schemaFor(page: PageDefinition) {
       '@id': `${page.url}#place`,
       name: page.destinationName,
       containedInPlace: { '@type': 'AdministrativeArea', name: 'Mendoza, Argentina' },
+    });
+  }
+
+  if (page.faqs?.length) {
+    graph.push({
+      '@type': 'FAQPage',
+      '@id': `${page.url}#faq`,
+      mainEntity: page.faqs.map((item) => ({
+        '@type': 'Question',
+        name: item.question,
+        acceptedAnswer: { '@type': 'Answer', text: item.answer },
+      })),
     });
   }
 
@@ -203,6 +265,12 @@ function renderPage(page: PageDefinition) {
   // Prevent data containing </script> from terminating the JSON-LD element.
   const schema = JSON.stringify(schemaFor(page)).replace(/</g, '\\u003c');
   const bodyDetail = page.detail ? `<p>${esc(page.detail)}</p>` : '';
+  const comparisonTableHtml = page.comparisonTable
+    ? `<section aria-labelledby="comparison-table-title"><h2 id="comparison-table-title">${esc(page.comparisonTable.title)}</h2><div class="comparison-table-scroll" role="region" aria-label="Tabla comparativa" tabindex="0"><table class="comparison-table"><caption>${esc(page.comparisonTable.caption)}</caption><thead><tr>${page.comparisonTable.headers.map((header) => `<th scope="col">${esc(header)}</th>`).join('')}</tr></thead><tbody>${page.comparisonTable.rows.map(([label, description]) => `<tr><th scope="row">${esc(label)}</th><td>${esc(description)}</td></tr>`).join('')}</tbody></table></div></section>`
+    : '';
+  const faqHtml = page.faqs?.length
+    ? `<section aria-labelledby="faq-title"><h2 id="faq-title">Preguntas frecuentes</h2>${page.faqs.map((item) => `<article><h3>${esc(item.question)}</h3><p>${esc(item.answer)}</p></article>`).join('')}</section>`
+    : '';
   return `<!doctype html>
 <html lang="es-AR">
   <head>
@@ -211,6 +279,7 @@ function renderPage(page: PageDefinition) {
     <title>${esc(page.title)}</title>
     <meta name="description" content="${esc(page.description)}" />
     <link rel="canonical" href="${esc(page.url)}" />
+    <link rel="alternate" hreflang="es-AR" href="${esc(page.url)}" />
     <meta name="robots" content="index,follow" />
     <meta property="og:title" content="${esc(page.title)}" />
     <meta property="og:description" content="${esc(page.description)}" />
@@ -224,6 +293,7 @@ function renderPage(page: PageDefinition) {
     <meta name="twitter:description" content="${esc(page.description)}" />
     <meta name="twitter:image" content="${DEFAULT_IMAGE}" />
     <link rel="icon" type="image/png" href="/img/favicon.png" />
+    <style>.comparison-table-scroll{max-width:100%;overflow-x:auto}.comparison-table{border-collapse:collapse;width:100%;min-width:36rem}.comparison-table th,.comparison-table td{border:1px solid #dce3e7;padding:.65rem;text-align:left;vertical-align:top}</style>
     ${page.kind === 'home' ? '<link rel="preload" as="image" href="/img/mudanzas-miranda-camiones.webp" fetchpriority="high" />' : ''}
     <script id="seo-structured-data" type="application/ld+json">${schema}</script>
   </head>
@@ -234,11 +304,14 @@ function renderPage(page: PageDefinition) {
           <header>
             <h1>${esc(page.heading)}</h1>
           </header>
+          <nav aria-label="Navegación principal"><a href="/">Inicio</a> · <a href="/servicios.html">Servicios</a> · <a href="/destinos.html">Destinos</a> · <a href="/nosotros.html">Nosotros</a></nav>
           ${page.kind === 'home' ? '<div class="hero-lcp-slot" style="width:100%;max-width:32rem;aspect-ratio:4/3;margin:1rem auto;background:#f1f3f5;border-radius:1rem;" aria-hidden="true"></div>' : ''}
           <p>${esc(page.intro)}</p>
           ${bodyDetail}
+          ${comparisonTableHtml}
+          ${faqHtml}
           <footer>
-            <p><strong>Mudanzas Miranda</strong> · Armada Argentina 584, Godoy Cruz, Mendoza · +54 9 261 513-0910 · info@mudanzasmiranda.com.ar</p>
+            <address><strong>Mudanzas Miranda</strong> · Godoy Cruz, Mendoza · <a href="tel:+542615130910">+54 261 513-0910</a> · <a href="mailto:info@mudanzasmiranda.com.ar">info@mudanzasmiranda.com.ar</a></address>
           </footer>
         </article>
       </main>
