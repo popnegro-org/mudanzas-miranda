@@ -62,7 +62,7 @@ export default function DestinationsPage({ handleNavigation }: DestinationsPageP
             <h2 id="coverage-summary-title" className="text-2xl font-serif font-bold text-ink">Cobertura por zona</h2>
             <p className="text-sm leading-relaxed text-ink-secondary">Base operativa en Godoy Cruz, Mendoza; atención en Gran Mendoza y traslados interprovinciales por rutas nacionales.</p>
           </div>
-          <div className="overflow-x-auto rounded-2xl border border-line bg-surface">
+          <div role="region" aria-label="Tabla de cobertura por zona" tabIndex={0} className="overflow-x-auto rounded-2xl border border-line bg-surface">
             <table className="w-full min-w-[36rem] border-collapse text-left text-sm">
               <caption className="sr-only">Zonas y localidades con información de cobertura de Mudanzas Miranda</caption>
               <thead className="bg-background-soft text-ink">
