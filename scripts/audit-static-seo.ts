@@ -169,6 +169,11 @@ for (const [label, content] of [['llms.txt', llms], ['llms-full.txt', llmsFull]]
   }
 }
 
+const homepage = await readFile(path.join(ROOT, 'src', 'pages', 'HomePage.tsx'), 'utf8');
+if (/AggregateRating|603\\s+reseñas|4\\.9\\s*\\/\\s*5/i.test(homepage)) {
+  throw new Error('HomePage: self-controlled review ratings/counts must not be hardcoded');
+}
+
 const analytics = await readFile(path.join(ROOT, 'src', 'lib', 'analytics.ts'), 'utf8');
 for (const token of ['import.meta.env.PROD', 'VITE_GA_MEASUREMENT_ID', 'googletagmanager.com/gtag/js', 'send_page_view: false', 'generate_lead', 'contact_whatsapp', 'form_submit', 'contact_phone', 'page_view']) {
   if (!analytics.includes(token)) throw new Error('analytics.ts: missing GA4 contract ' + token);
@@ -178,7 +183,9 @@ if (HTML_ROOT === DIST) {
   if (gscVerification) {
     for (const page of pages) {
       const html = await readFile(fileFor(page), 'utf8');
-      if (!html.includes('name="google-site-verification"')) throw new Error(page + ': GSC verification meta missing from dist');
+      if (!html.includes('name="google-site-verification"') || !html.includes(gscVerification)) {
+        throw new Error(page + ': GSC verification meta missing or mismatched in dist');
+      }
     }
   }
   const assetsDir = path.join(DIST, 'assets');

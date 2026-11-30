@@ -1,6 +1,6 @@
 import React, { lazy, Suspense } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { Award, Truck, Locate, Star, ChevronDown, Phone, MapPin, ArrowRight, Home, Building, Users, Package, ArrowLeft, ChevronLeft, ChevronRight, Search, X } from 'lucide-react';
+import { Award, Truck, Locate, ChevronDown, Phone, MapPin, ArrowRight, Home, Building, Users, Package, ArrowLeft, ChevronLeft, ChevronRight, Search, X } from 'lucide-react';
 import { services, faqs } from '../data/staticData';
 import { HERO_CAROUSEL_SLIDES } from '../config/site';
 import { servicePages } from '../data/seoPages';
@@ -56,16 +56,13 @@ export default function HomePage(props: HomePageProps) {
             <div className="absolute -top-6 left-4 sm:-left-6 z-20">
               <div className="bg-surface/95 backdrop-blur-md border border-line rounded-2xl p-3 sm:p-3.5 shadow-lg shadow-ink/10 flex items-center gap-3 transition-transform hover:-translate-y-0.5 hover:scale-[1.02]">
                 <div className="bg-brand/10 p-2 rounded-xl border border-brand/20">
-                  <Star className="w-5 h-5 text-brand fill-brand" aria-hidden="true" />
+                  <Award className="w-5 h-5 text-brand" aria-hidden="true" />
                 </div>
                 <div>
                   <div className="flex items-center gap-1.5">
-                    <span className="text-sm font-bold text-ink">4.9 / 5.0</span>
-                    <div className="flex text-brand" aria-hidden="true">
-                      {[...Array(5)].map((_, i) => <Star key={i} className="w-3.5 h-3.5 fill-brand text-brand" aria-hidden="true" />)}
-                    </div>
+                    <span className="text-sm font-bold text-ink">Más de 20 años</span>
                   </div>
-                  <p className="text-[11px] text-ink-subtle font-medium">603 reseñas en Google</p>
+                  <p className="text-[11px] text-ink-subtle font-medium">de trayectoria en mudanzas</p>
                 </div>
               </div>
             </div>
