@@ -120,7 +120,7 @@ function schemaFor(page: PageDefinition) {
       url: SITE_URL,
       logo: `${SITE_URL}/img/brand-dark.png`,
       image: DEFAULT_IMAGE,
-      telephone: '+5492615130910',
+      telephone: '+542615130910',
       email: 'info@mudanzasmiranda.com.ar',
       address: {
         '@type': 'PostalAddress',
@@ -145,7 +145,7 @@ function schemaFor(page: PageDefinition) {
       ],
       sameAs: ['https://www.instagram.com/mudanzasmiranda/', 'https://www.facebook.com/mudanzasmiranda4'],
       hasMap: 'https://www.google.com/maps/search/?api=1&query=-32.929482,-68.837296',
-      contactPoint: [{ '@type': 'ContactPoint', telephone: '+5492615130910', contactType: 'customer service', areaServed: 'AR', availableLanguage: ['es-AR'] }],
+      contactPoint: [{ '@type': 'ContactPoint', telephone: '+542615130910', contactType: 'customer service', areaServed: 'AR', availableLanguage: ['es-AR'] }],
       areaServed: [
         { '@type': 'AdministrativeArea', name: 'Godoy Cruz, Mendoza, Argentina' },
         { '@type': 'AdministrativeArea', name: 'Mendoza, Argentina' },
@@ -263,7 +263,7 @@ function renderPage(page: PageDefinition) {
           ${bodyDetail}
           ${faqHtml}
           <footer>
-            <address><strong>Mudanzas Miranda</strong> · Godoy Cruz, Mendoza · <a href="tel:+5492615130910">+54 261 513-0910</a> · <a href="mailto:info@mudanzasmiranda.com.ar">info@mudanzasmiranda.com.ar</a></address>
+            <address><strong>Mudanzas Miranda</strong> · Godoy Cruz, Mendoza · <a href="tel:+542615130910">+54 261 513-0910</a> · <a href="mailto:info@mudanzasmiranda.com.ar">info@mudanzasmiranda.com.ar</a></address>
           </footer>
         </article>
       </main>
