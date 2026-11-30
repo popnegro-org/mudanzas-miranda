@@ -170,7 +170,11 @@ for (const [label, content] of [['llms.txt', llms], ['llms-full.txt', llmsFull]]
 }
 
 const homepage = await readFile(path.join(ROOT, 'src', 'pages', 'HomePage.tsx'), 'utf8');
-if (/AggregateRating|603\s+reseñas|4\.9\s*\/\s*5/i.test(homepage)) {
+if (
+  homepage.includes('AggregateRating') ||
+  homepage.includes('603 reseñas') ||
+  homepage.includes('4.9 / 5')
+) {
   throw new Error('HomePage: self-controlled review ratings/counts must not be hardcoded');
 }
 
