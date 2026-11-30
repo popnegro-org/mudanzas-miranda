@@ -157,7 +157,7 @@ export default function HomePage(props: HomePageProps) {
                 return (
                   <button
                     key={svc.id}
-                    onClick={() => setActiveServiceTab(svc.id)}
+                    onClick={() => { setActiveServiceTab(svc.id); trackEvent('service_select', { service: svc.title, service_id: svc.id, source: 'home_service_tabs' }); }}
                     role="tab"
                     aria-selected={activeServiceTab === svc.id}
                     aria-controls={`service-panel-${svc.id}`}

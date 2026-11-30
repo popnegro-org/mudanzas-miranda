@@ -44,6 +44,14 @@ export default function SEO({ title, description, canonicalUrl, isLocalPage = fa
     setMeta('meta[name="description"]', 'name', description);
     setMeta('meta[name="robots"]', 'name', effectiveIndexable ? 'index,follow' : 'noindex,follow');
     setLink('canonical', canonicalUrl);
+    let languageLink = document.head.querySelector('link[rel="alternate"][hreflang="es-AR"]') as HTMLLinkElement | null;
+    if (!languageLink) {
+      languageLink = document.createElement('link');
+      languageLink.rel = 'alternate';
+      languageLink.hreflang = 'es-AR';
+      document.head.appendChild(languageLink);
+    }
+    languageLink.href = canonicalUrl;
 
     const ogTags: Record<string, string> = {
       'og:title': title, 'og:description': description, 'og:url': canonicalUrl,

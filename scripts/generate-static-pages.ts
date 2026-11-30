@@ -3,6 +3,9 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { destinations } from '../src/data/destinations';
 import { servicePages } from '../src/data/seoPages';
+import { faqs } from '../src/data/staticData';
+import { getLocalContent } from '../src/data/localContent';
+import { getServiceFaqs } from '../src/data/serviceFaqs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -21,6 +24,7 @@ interface PageDefinition {
   kind: 'home' | 'about' | 'service' | 'local';
   serviceName?: string;
   destinationName?: string;
+  faqs?: Array<{ question: string; answer: string }>;
 }
 
 const esc = (value: string) =>
@@ -43,6 +47,7 @@ const pages: PageDefinition[] = [
     intro: 'Mudanzas Miranda es una empresa de mudanzas y traslados en Mendoza. Realizamos mudanzas residenciales, de oficinas, embalaje profesional, mudanzas combinadas y logística integral.',
     detail: 'Atendemos Mendoza y las principales zonas del Gran Mendoza con presupuesto personalizado, coordinación previa y contacto directo.',
     kind: 'home',
+    faqs,
   },
   {
     file: 'nosotros.html',
@@ -85,6 +90,7 @@ for (const service of servicePages) {
     detail: service.detailText,
     kind: 'service',
     serviceName: service.name,
+    faqs: getServiceFaqs(service.slug),
   });
 }
 
@@ -99,6 +105,7 @@ for (const destination of destinations) {
     detail: destination.detailText,
     kind: 'local',
     destinationName: destination.name,
+    faqs: getLocalContent(destination.slug, destination.name).faqs,
   });
 }
 
@@ -185,6 +192,18 @@ function schemaFor(page: PageDefinition) {
     });
   }
 
+  if (page.faqs?.length) {
+    graph.push({
+      '@type': 'FAQPage',
+      '@id': `${page.url}#faq`,
+      mainEntity: page.faqs.map((item) => ({
+        '@type': 'Question',
+        name: item.question,
+        acceptedAnswer: { '@type': 'Answer', text: item.answer },
+      })),
+    });
+  }
+
   if (page.kind !== 'home') {
     graph.push({
       '@type': 'BreadcrumbList',
@@ -203,6 +222,9 @@ function renderPage(page: PageDefinition) {
   // Prevent data containing </script> from terminating the JSON-LD element.
   const schema = JSON.stringify(schemaFor(page)).replace(/</g, '\\u003c');
   const bodyDetail = page.detail ? `<p>${esc(page.detail)}</p>` : '';
+  const faqHtml = page.faqs?.length
+    ? `<section aria-labelledby="faq-title"><h2 id="faq-title">Preguntas frecuentes</h2>${page.faqs.map((item) => `<article><h3>${esc(item.question)}</h3><p>${esc(item.answer)}</p></article>`).join('')}</section>`
+    : '';
   return `<!doctype html>
 <html lang="es-AR">
   <head>
@@ -211,6 +233,7 @@ function renderPage(page: PageDefinition) {
     <title>${esc(page.title)}</title>
     <meta name="description" content="${esc(page.description)}" />
     <link rel="canonical" href="${esc(page.url)}" />
+    <link rel="alternate" hreflang="es-AR" href="${esc(page.url)}" />
     <meta name="robots" content="index,follow" />
     <meta property="og:title" content="${esc(page.title)}" />
     <meta property="og:description" content="${esc(page.description)}" />
@@ -237,6 +260,7 @@ function renderPage(page: PageDefinition) {
           ${page.kind === 'home' ? '<div class="hero-lcp-slot" style="width:100%;max-width:32rem;aspect-ratio:4/3;margin:1rem auto;background:#f1f3f5;border-radius:1rem;" aria-hidden="true"></div>' : ''}
           <p>${esc(page.intro)}</p>
           ${bodyDetail}
+          ${faqHtml}
           <footer>
             <p><strong>Mudanzas Miranda</strong> · Armada Argentina 584, Godoy Cruz, Mendoza · +54 9 261 513-0910 · info@mudanzasmiranda.com.ar</p>
           </footer>
