@@ -81,7 +81,7 @@ export default function SEO({ title, description, canonicalUrl, isLocalPage = fa
       {
         '@type': ['Organization', 'LocalBusiness', 'MovingCompany'], '@id': organizationId,
         name: SITE_NAME, url: SITE_URL, logo: `${SITE_URL}/img/brand-dark.png`, image: DEFAULT_IMAGE,
-        telephone: '+5492615130910', email: 'info@mudanzasmiranda.com.ar',
+        telephone: '+542615130910', email: 'info@mudanzasmiranda.com.ar',
         address: { '@type': 'PostalAddress', streetAddress: 'Armada Argentina 584', addressLocality: 'Godoy Cruz', addressRegion: 'Mendoza', postalCode: '5501', addressCountry: 'AR' },
         geo: { '@type': 'GeoCoordinates', latitude: -32.929482, longitude: -68.837296 },
         openingHoursSpecification: [
@@ -89,7 +89,7 @@ export default function SEO({ title, description, canonicalUrl, isLocalPage = fa
         ],
         sameAs: ['https://www.instagram.com/mudanzasmiranda/', 'https://www.facebook.com/mudanzasmiranda4'],
         hasMap: 'https://www.google.com/maps/search/?api=1&query=-32.929482,-68.837296',
-        contactPoint: [{ '@type': 'ContactPoint', telephone: '+5492615130910', contactType: 'customer service', areaServed: 'AR', availableLanguage: ['es-AR'] }],
+        contactPoint: [{ '@type': 'ContactPoint', telephone: '+542615130910', contactType: 'customer service', areaServed: 'AR', availableLanguage: ['es-AR'] }],
         areaServed: [
           { '@type': 'AdministrativeArea', name: 'Godoy Cruz, Mendoza, Argentina' },
           { '@type': 'AdministrativeArea', name: 'Mendoza, Argentina' },
