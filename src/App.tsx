@@ -99,7 +99,7 @@ export default function App() {
         contact={
           <address className="not-italic space-y-2 leading-relaxed">
             <a href="https://maps.google.com/?q=Armada+Argentina+584,+Mendoza,+Argentina" target="_blank" rel="noopener noreferrer" className="block hover:text-brand">Armada Argentina 584, Mendoza, Argentina</a>
-            <a href="tel:+5492615130910" onClick={() => trackEvent('phone_click', { source: 'footer' })} className="block hover:text-brand">+54 9 261 513-0910</a>
+            <a href="tel:+542615130910" onClick={() => trackEvent('phone_click', { source: 'footer' })} className="block hover:text-brand">+54 261 513-0910</a>
             <a href="mailto:info@mudanzasmiranda.com.ar" onClick={() => trackEvent('email_click', { source: 'footer' })} className="block hover:text-brand">info@mudanzasmiranda.com.ar</a>
           </address>
         }
