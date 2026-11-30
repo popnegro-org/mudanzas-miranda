@@ -54,7 +54,7 @@ export default function ServicesPage({ handleNavigation }: ServicesPageProps) {
             <h2 id="services-comparison-title" className="text-2xl font-serif font-bold text-ink">Comparación rápida de servicios</h2>
             <p className="text-sm leading-relaxed text-ink-secondary">Revisá las modalidades disponibles y consultá cuál se adapta al traslado que necesitás.</p>
           </div>
-          <div className="overflow-x-auto rounded-2xl border border-line bg-surface">
+          <div role="region" aria-label="Tabla comparativa de servicios" tabIndex={0} className="overflow-x-auto rounded-2xl border border-line bg-surface">
             <table className="w-full min-w-[40rem] border-collapse text-left text-sm">
               <caption className="sr-only">Servicios de Mudanzas Miranda y descripción de cada modalidad</caption>
               <thead className="bg-background-soft text-ink">
