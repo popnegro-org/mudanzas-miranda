@@ -20,10 +20,9 @@ const score = (name) => {
   return typeof value === 'number' ? Math.round(value * 100) : null;
 };
 
-const performance = score('performance');
 const results = {
   device,
-  performance,
+  performance: score('performance'),
   accessibility: score('accessibility'),
   bestPractices: score('best-practices'),
   seo: score('seo'),
@@ -32,12 +31,31 @@ const results = {
 
 console.log('Lighthouse scores: ' + JSON.stringify(results));
 
-if (performance === null) {
+if (results.performance === null) {
   throw new Error('Lighthouse report does not contain a performance score');
 }
-if (performance < threshold) {
+if (results.performance < threshold) {
   throw new Error(
-    'Lighthouse ' + device + ' performance score ' + performance +
+    'Lighthouse ' + device + ' performance score ' + results.performance +
     ' is below the required threshold ' + threshold,
   );
+}
+
+const qualityThresholds = [
+  { category: 'accessibility', minimum: 90 },
+  { category: 'bestPractices', minimum: 90 },
+  { category: 'seo', minimum: 95 },
+];
+
+for (const { category, minimum } of qualityThresholds) {
+  const value = results[category];
+  if (value === null) {
+    throw new Error('Lighthouse report is missing the ' + category + ' score');
+  }
+  if (value < minimum) {
+    throw new Error(
+      'Lighthouse ' + device + ' ' + category + ' score ' + value +
+      ' is below the required threshold ' + minimum,
+    );
+  }
 }
