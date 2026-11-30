@@ -109,7 +109,7 @@ for (const page of pages) {
   const graph = schema['@graph'] ?? [];
   const company = graph.find((item) => Array.isArray(item['@type']) && item['@type'].includes('MovingCompany') && item['@type'].includes('LocalBusiness'));
   if (!company) throw new Error(page + ': MovingCompany / LocalBusiness entity missing');
-  if (JSON.stringify(company).toLowerCase().includes('aggregaterating')) {
+  if (schemaMatch[1].toLowerCase().includes('aggregaterating')) {
     throw new Error(page + ': self-controlled AggregateRating must not be emitted');
   }
   const address = company.address as Record<string, unknown> | undefined;
@@ -170,7 +170,7 @@ for (const [label, content] of [['llms.txt', llms], ['llms-full.txt', llmsFull]]
 }
 
 const homepage = await readFile(path.join(ROOT, 'src', 'pages', 'HomePage.tsx'), 'utf8');
-if (/AggregateRating|603\\s+reseñas|4\\.9\\s*\\/\\s*5/i.test(homepage)) {
+if (/AggregateRating|603\s+reseñas|4\.9\s*\/\s*5/i.test(homepage)) {
   throw new Error('HomePage: self-controlled review ratings/counts must not be hardcoded');
 }
 
