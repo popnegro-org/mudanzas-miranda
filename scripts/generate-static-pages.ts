@@ -266,7 +266,7 @@ function renderPage(page: PageDefinition) {
   const schema = JSON.stringify(schemaFor(page)).replace(/</g, '\\u003c');
   const bodyDetail = page.detail ? `<p>${esc(page.detail)}</p>` : '';
   const comparisonTableHtml = page.comparisonTable
-    ? `<section aria-labelledby="comparison-table-title"><h2 id="comparison-table-title">${esc(page.comparisonTable.title)}</h2><table class="comparison-table"><caption>${esc(page.comparisonTable.caption)}</caption><thead><tr>${page.comparisonTable.headers.map((header) => `<th scope="col">${esc(header)}</th>`).join('')}</tr></thead><tbody>${page.comparisonTable.rows.map(([label, description]) => `<tr><th scope="row">${esc(label)}</th><td>${esc(description)}</td></tr>`).join('')}</tbody></table></section>`
+    ? `<section aria-labelledby="comparison-table-title"><h2 id="comparison-table-title">${esc(page.comparisonTable.title)}</h2><div class="comparison-table-scroll" role="region" aria-label="Tabla comparativa" tabindex="0"><table class="comparison-table"><caption>${esc(page.comparisonTable.caption)}</caption><thead><tr>${page.comparisonTable.headers.map((header) => `<th scope="col">${esc(header)}</th>`).join('')}</tr></thead><tbody>${page.comparisonTable.rows.map(([label, description]) => `<tr><th scope="row">${esc(label)}</th><td>${esc(description)}</td></tr>`).join('')}</tbody></table></div></section>`
     : '';
   const faqHtml = page.faqs?.length
     ? `<section aria-labelledby="faq-title"><h2 id="faq-title">Preguntas frecuentes</h2>${page.faqs.map((item) => `<article><h3>${esc(item.question)}</h3><p>${esc(item.answer)}</p></article>`).join('')}</section>`
@@ -293,7 +293,7 @@ function renderPage(page: PageDefinition) {
     <meta name="twitter:description" content="${esc(page.description)}" />
     <meta name="twitter:image" content="${DEFAULT_IMAGE}" />
     <link rel="icon" type="image/png" href="/img/favicon.png" />
-    <style>.comparison-table{border-collapse:collapse;width:100%}.comparison-table th,.comparison-table td{border:1px solid #dce3e7;padding:.65rem;text-align:left;vertical-align:top}</style>
+    <style>.comparison-table-scroll{max-width:100%;overflow-x:auto}.comparison-table{border-collapse:collapse;width:100%;min-width:36rem}.comparison-table th,.comparison-table td{border:1px solid #dce3e7;padding:.65rem;text-align:left;vertical-align:top}</style>
     ${page.kind === 'home' ? '<link rel="preload" as="image" href="/img/mudanzas-miranda-camiones.webp" fetchpriority="high" />' : ''}
     <script id="seo-structured-data" type="application/ld+json">${schema}</script>
   </head>
