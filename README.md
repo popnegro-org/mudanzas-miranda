@@ -61,7 +61,7 @@ Los datos variables del Perfil de Empresa de Google, como la cantidad de reseña
 - Cada entrada estática incluye canonical, idioma `es-AR`, `hreflang="es-AR"`, Open Graph, Twitter Cards y datos estructurados.
 - La entidad Schema.org mantiene `MovingCompany` / `LocalBusiness`, la base en Godoy Cruz y los canales comerciales validados. No se publica `AggregateRating` ni cantidades de reseñas autocontroladas.
 - `public/llms.txt` y `public/llms-full.txt` describen la entidad, los servicios, la cobertura y los datos de contacto para sistemas de recuperación y motores generativos.
-- GA4 se carga de forma asíncrona solo en producción cuando existe `VITE_GA_MEASUREMENT_ID`. El tracking contempla page views SPA y eventos de contacto/cotización.
+- GA4 se carga de forma asíncrona solo en el build de producción, en los dominios canónicos `mudanzasmiranda.com.ar` / `www.mudanzasmiranda.com.ar`, y cuando existe `VITE_GA_MEASUREMENT_ID`; los previews de Vercel quedan excluidos. El tracking contempla page views SPA y eventos de contacto/cotización.
 - Google Search Console agrega la meta de verificación a todas las entradas durante el build cuando existe `VITE_GSC_VERIFICATION`.
 
 ### Variables de entorno en Vercel
