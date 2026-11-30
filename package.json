@@ -8,7 +8,7 @@
     "prebuild": "tsx scripts/generate-static-pages.ts && tsx scripts/generate-sitemap.ts",
     "build": "vite build",
     "verify:production": "npm run typecheck && npm run build && npm run audit:static-seo && npm run audit:geo-content && npm run validate:app-composition",
-    "audit:static-seo": "tsx scripts/audit-static-seo.ts",
+    "audit:static-seo": "npm run prebuild && tsx scripts/audit-static-seo.ts",
     "validate:app-composition": "tsx scripts/validate-app-composition.ts",
     "preview": "vite preview",
     "clean": "rm -rf dist server.js",

@@ -1,0 +1,56 @@
+# Mudanzas Miranda — Información para motores de búsqueda y sistemas generativos
+
+## Perfil de la empresa
+Mudanzas Miranda es una empresa de mudanzas y traslados con base en Godoy Cruz, Mendoza, Argentina. Cuenta con más de 20 años de trayectoria y presta servicios para hogares, oficinas y operaciones logísticas.
+
+## Datos de contacto
+- Sitio web: https://www.mudanzasmiranda.com.ar
+- Teléfono y WhatsApp: +54 261 513-0910
+- Correo electrónico: info@mudanzasmiranda.com.ar
+- Base geográfica: Godoy Cruz, provincia de Mendoza, Argentina.
+
+## Servicios
+### Mudanzas residenciales
+Traslado de casas y departamentos, con coordinación de carga y descarga y protección de mobiliario.
+
+### Mudanzas de oficinas
+Traslados corporativos de mobiliario, puestos de trabajo y equipamiento de oficina.
+
+### Mudanzas combinadas y grupales
+Modalidad de traslado compartido para trayectos compatibles, con identificación y separación de las pertenencias.
+
+### Embalaje profesional
+Preparación y protección de muebles, objetos frágiles y pertenencias para el traslado.
+
+### Guardamuebles
+Alternativa de almacenamiento vinculada a necesidades de mudanza.
+
+### Logística integral
+Servicios logísticos y de distribución para comercios y empresas.
+
+## Cobertura y operación
+La base operativa se encuentra en Godoy Cruz. La cobertura incluye Godoy Cruz, Gran Mendoza y localidades de la provincia de Mendoza. La empresa también realiza traslados por rutas nacionales e interprovinciales, con salidas semanales.
+
+No interpretar la mención de cobertura como garantía de disponibilidad inmediata para cualquier fecha o destino. La coordinación y cotización se realizan directamente con la empresa.
+
+## Diferenciales validados
+- Más de 20 años de trayectoria.
+- Flota propia.
+- Seguro de carga incluido y completo.
+- Habilitación CNRT.
+- Seguimiento satelital.
+- Camiones alfombrados.
+- Salidas semanales.
+
+## Datos estructurados
+El sitio utiliza una entidad empresarial consistente de tipo MovingCompany / LocalBusiness, asociada a su base en Godoy Cruz, Mendoza. No se incorporan calificaciones agregadas ni cantidades de reseñas autocontroladas.
+
+## Páginas oficiales
+- Inicio: https://www.mudanzasmiranda.com.ar/
+- Servicios: https://www.mudanzasmiranda.com.ar/servicios.html
+- Destinos: https://www.mudanzasmiranda.com.ar/destinos.html
+- Nosotros: https://www.mudanzasmiranda.com.ar/nosotros.html
+- Sitemap XML: https://www.mudanzasmiranda.com.ar/sitemap.xml
+
+## Contacto y verificación
+Para confirmar alcance, fechas, condiciones y presupuesto, consultar directamente por teléfono/WhatsApp al +54 261 513-0910 o escribir a info@mudanzasmiranda.com.ar.
