@@ -140,6 +140,7 @@ function schemaFor(page: PageDefinition) {
       url: SITE_URL,
       logo: `${SITE_URL}/img/brand-dark.png`,
       image: DEFAULT_IMAGE,
+      description: 'Empresa de mudanzas y traslados con base en Godoy Cruz, Mendoza, con más de 20 años de trayectoria, flota propia, seguro de carga incluido y completo, habilitación CNRT, seguimiento satelital, camiones alfombrados y salidas semanales.',
       telephone: '+542615130910',
       email: 'info@mudanzasmiranda.com.ar',
       address: {
@@ -169,6 +170,8 @@ function schemaFor(page: PageDefinition) {
       areaServed: [
         { '@type': 'AdministrativeArea', name: 'Godoy Cruz, Mendoza, Argentina' },
         { '@type': 'AdministrativeArea', name: 'Mendoza, Argentina' },
+        { '@type': 'AdministrativeArea', name: 'Gran Mendoza, Mendoza, Argentina' },
+        { '@type': 'Country', name: 'Argentina' },
       ],
     },
     {
@@ -199,8 +202,28 @@ function schemaFor(page: PageDefinition) {
       description: page.description,
       url: page.url,
       provider: { '@id': organizationId },
-      areaServed: { '@type': 'AdministrativeArea', name: 'Mendoza, Argentina' },
+      areaServed: [
+        { '@type': 'AdministrativeArea', name: 'Gran Mendoza, Mendoza, Argentina' },
+        { '@type': 'Country', name: 'Argentina' },
+      ],
     });
+  }
+
+  if (page.url === canonical('servicios.html')) {
+    for (const service of servicePages) {
+      graph.push({
+        '@type': 'Service',
+        '@id': `${canonical(`servicios/${service.slug}.html`)}#service`,
+        name: service.name,
+        description: service.description,
+        url: canonical(`servicios/${service.slug}.html`),
+        provider: { '@id': organizationId },
+        areaServed: [
+          { '@type': 'AdministrativeArea', name: 'Gran Mendoza, Mendoza, Argentina' },
+          { '@type': 'Country', name: 'Argentina' },
+        ],
+      });
+    }
   }
 
   if (page.kind === 'local' && page.destinationName) {
