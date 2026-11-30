@@ -32,11 +32,17 @@ jobs:
       - name: Typecheck
         run: npm run typecheck
 
-      - name: Dependency audit
-        run: npm audit --audit-level=high
+      - name: Static SEO audit
+        run: npm run audit:static-seo
+
+      - name: Validate app composition
+        run: npm run validate:app-composition
 
       - name: Build
         run: npm run build
 
       - name: Verify generated output
-        run: test -d dist && test -f dist/index.html
+        run: npm run audit:static-seo
+
+      - name: Dependency audit
+        run: npm audit --audit-level=high

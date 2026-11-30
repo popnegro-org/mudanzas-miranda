@@ -25,10 +25,16 @@ jobs:
       - name: Typecheck
         run: npm run typecheck
 
+      - name: Audit canonical SEO/GEO entry points
+        run: npm run audit:static-seo
+
+      - name: Validate app composition
+        run: npm run validate:app-composition
+
       - name: Build
         run: npm run build
 
-      - name: Audit canonical SEO/GEO entry points
+      - name: Verify generated dist entry points
         run: npm run audit:static-seo
 
       - name: Audit GEO content uniqueness and claims
