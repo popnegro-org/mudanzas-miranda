@@ -123,7 +123,7 @@ for (const page of pages) {
   if (page !== '/' && !graph.some((item) => item['@type'] === 'BreadcrumbList')) {
     throw new Error(page + ': BreadcrumbList graph node missing');
   }
-  if (page.startsWith('/servicios/') && !graph.some((item) => item['@type'] === 'Service')) {
+  if ((page.startsWith('/servicios/') || page === '/servicios.html') && !graph.some((item) => item['@type'] === 'Service')) {
     throw new Error(page + ': Service graph node missing');
   }
   if (page === '/servicios.html' || page === '/destinos.html') {
