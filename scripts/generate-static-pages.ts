@@ -64,7 +64,7 @@ const pages: PageDefinition[] = [
     file: 'destinos.html',
     url: canonical('destinos.html'),
     title: 'Zonas de Cobertura y Destinos | Mudanzas Miranda',
-    description: 'Cubrimos toda la provincia de Mendoza con servicios de mudanzas y traslados. Conocé nuestras zonas de cobertura en el Gran Mendoza, Valle de Uco, Zona Este y Sur.',
+    description: 'Mudanzas desde Godoy Cruz y Gran Mendoza hacia destinos provinciales y rutas nacionales. Consultá la cobertura para tu origen y destino.',
     heading: 'Zonas de Cobertura y Destinos',
     intro: 'La base operativa está en Godoy Cruz. Atendemos Gran Mendoza y coordinamos traslados por la provincia y rutas nacionales con salidas semanales.',
     kind: 'about',
@@ -94,7 +94,7 @@ const pages: PageDefinition[] = [
       title: 'Comparación rápida de servicios',
       caption: 'Servicios de mudanzas y traslados de Mudanzas Miranda',
       headers: ['Servicio', 'Descripción'],
-      rows: services.map((service) => [service.title, service.description]),
+      rows: services.map((service) => [service.title, service.description] as [string, string]),
     },
   },
 ];
