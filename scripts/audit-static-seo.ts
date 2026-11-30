@@ -116,7 +116,7 @@ for (const page of pages) {
   if (address?.addressLocality !== 'Godoy Cruz' || address.addressRegion !== 'Mendoza' || address.addressCountry !== 'AR') {
     throw new Error(page + ': business address must remain Godoy Cruz, Mendoza, AR');
   }
-  if (company.telephone !== '+5492615130910' || company.email !== 'info@mudanzasmiranda.com.ar') {
+  if (company.telephone !== '+542615130910' || company.email !== 'info@mudanzasmiranda.com.ar') {
     throw new Error(page + ': business phone/email mismatch');
   }
   if (!graph.some((item) => item['@type'] === 'WebPage')) throw new Error(page + ': WebPage graph node missing');
