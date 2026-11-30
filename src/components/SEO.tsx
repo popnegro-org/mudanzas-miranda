@@ -3,6 +3,7 @@ import { Destination, ServicePage } from '../types';
 import { faqs } from '../data/staticData';
 import { getLocalContent } from '../data/localContent';
 import { getServiceFaqs } from '../data/serviceFaqs';
+import { servicePages } from '../data/seoPages';
 
 interface SEOProps {
   title: string;
@@ -81,6 +82,7 @@ export default function SEO({ title, description, canonicalUrl, isLocalPage = fa
       {
         '@type': ['Organization', 'LocalBusiness', 'MovingCompany'], '@id': organizationId,
         name: SITE_NAME, url: SITE_URL, logo: `${SITE_URL}/img/brand-dark.png`, image: DEFAULT_IMAGE,
+        description: 'Empresa de mudanzas y traslados con base en Godoy Cruz, Mendoza, con más de 20 años de trayectoria, flota propia, seguro de carga incluido y completo, habilitación CNRT, seguimiento satelital, camiones alfombrados y salidas semanales.',
         telephone: '+542615130910', email: 'info@mudanzasmiranda.com.ar',
         address: { '@type': 'PostalAddress', streetAddress: 'Armada Argentina 584', addressLocality: 'Godoy Cruz', addressRegion: 'Mendoza', postalCode: '5501', addressCountry: 'AR' },
         geo: { '@type': 'GeoCoordinates', latitude: -32.929482, longitude: -68.837296 },
@@ -93,6 +95,8 @@ export default function SEO({ title, description, canonicalUrl, isLocalPage = fa
         areaServed: [
           { '@type': 'AdministrativeArea', name: 'Godoy Cruz, Mendoza, Argentina' },
           { '@type': 'AdministrativeArea', name: 'Mendoza, Argentina' },
+          { '@type': 'AdministrativeArea', name: 'Gran Mendoza, Mendoza, Argentina' },
+          { '@type': 'Country', name: 'Argentina' },
         ],
       },
       {
@@ -135,8 +139,9 @@ export default function SEO({ title, description, canonicalUrl, isLocalPage = fa
       });
     }
 
-    if (canonicalUrl !== SITE_URL && (isLocalPage || destinationData || serviceData)) {
+    if (canonicalUrl !== SITE_URL) {
       const breadcrumbItems: Record<string, unknown>[] = [{ '@type': 'ListItem', position: 1, name: 'Inicio', item: SITE_URL }];
+
       if (isLocalPage && destinationData) {
         breadcrumbItems.push({ '@type': 'ListItem', position: 2, name: 'Destinos', item: `${SITE_URL}/destinos.html` });
         breadcrumbItems.push({ '@type': 'ListItem', position: 3, name: destinationData.name, item: canonicalUrl });
@@ -146,9 +151,39 @@ export default function SEO({ title, description, canonicalUrl, isLocalPage = fa
         schemaData.push({
           '@type': 'Service', '@id': `${canonicalUrl}#service`, name: serviceData.name,
           description: serviceData.description, url: canonicalUrl, provider: { '@id': organizationId },
-          areaServed: { '@type': 'AdministrativeArea', name: 'Mendoza, Argentina' },
+          areaServed: [
+            { '@type': 'AdministrativeArea', name: 'Gran Mendoza, Mendoza, Argentina' },
+            { '@type': 'Country', name: 'Argentina' },
+          ],
         });
+      } else {
+        const pageName = canonicalUrl.endsWith('/servicios.html')
+          ? 'Servicios'
+          : canonicalUrl.endsWith('/destinos.html')
+            ? 'Destinos'
+            : canonicalUrl.endsWith('/nosotros.html')
+              ? 'Nosotros'
+              : title;
+        breadcrumbItems.push({ '@type': 'ListItem', position: 2, name: pageName, item: canonicalUrl });
+
+        if (canonicalUrl.endsWith('/servicios.html')) {
+          servicePages.forEach((service) => {
+            schemaData.push({
+              '@type': 'Service',
+              '@id': `${SITE_URL}/servicios/${service.slug}.html#service`,
+              name: service.name,
+              description: service.description,
+              url: `${SITE_URL}/servicios/${service.slug}.html`,
+              provider: { '@id': organizationId },
+              areaServed: [
+                { '@type': 'AdministrativeArea', name: 'Gran Mendoza, Mendoza, Argentina' },
+                { '@type': 'Country', name: 'Argentina' },
+              ],
+            });
+          });
+        }
       }
+
       schemaData.push({ '@type': 'BreadcrumbList', itemListElement: breadcrumbItems });
     }
 
