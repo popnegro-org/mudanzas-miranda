@@ -126,6 +126,12 @@ for (const page of pages) {
   if (page.startsWith('/servicios/') && !graph.some((item) => item['@type'] === 'Service')) {
     throw new Error(page + ': Service graph node missing');
   }
+  if (page === '/servicios.html' || page === '/destinos.html') {
+    required(html, /<section[^>]+aria-labelledby="comparison-table-title"/i, 'visible comparison table section', page);
+    required(html, /<table[^>]+class="comparison-table"/i, 'comparison table', page);
+    required(html, /<caption>[^<]+<\/caption>/i, 'accessible table caption', page);
+  }
+
   if (faqPages.has(page)) {
     if (!graph.some((item) => item['@type'] === 'FAQPage')) throw new Error(page + ': FAQPage graph node missing');
     required(html, /<h2[^>]*>Preguntas frecuentes<\/h2>/i, 'visible FAQ heading', page);
