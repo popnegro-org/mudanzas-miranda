@@ -20,6 +20,13 @@ interface GtagWindow extends Window {
 }
 
 const MEASUREMENT_ID = import.meta.env.VITE_GA_MEASUREMENT_ID?.trim();
+const PRODUCTION_HOSTS = new Set(['mudanzasmiranda.com.ar', 'www.mudanzasmiranda.com.ar']);
+
+function isProductionRuntime(): boolean {
+  return import.meta.env.PROD &&
+    typeof window !== 'undefined' &&
+    PRODUCTION_HOSTS.has(window.location.hostname);
+}
 
 function getAnalyticsWindow(): GtagWindow | undefined {
   return typeof window === 'undefined' ? undefined : (window as GtagWindow);
@@ -27,7 +34,7 @@ function getAnalyticsWindow(): GtagWindow | undefined {
 
 /** Loads GA4 asynchronously only in production and only with a configured measurement ID. */
 export function initializeAnalytics(): void {
-  if (!import.meta.env.PROD || !MEASUREMENT_ID) return;
+  if (!isProductionRuntime() || !MEASUREMENT_ID) return;
 
   const analyticsWindow = getAnalyticsWindow();
   if (!analyticsWindow || analyticsWindow.__mudanzasMirandaAnalyticsInitialized) return;
@@ -52,7 +59,7 @@ export function initializeAnalytics(): void {
 
 function sendEvent(name: string, payload: AnalyticsPayload): void {
   const analyticsWindow = getAnalyticsWindow();
-  if (!import.meta.env.PROD || !MEASUREMENT_ID || !analyticsWindow?.gtag) return;
+  if (!isProductionRuntime() || !MEASUREMENT_ID || !analyticsWindow?.gtag) return;
   analyticsWindow.gtag('event', name, payload);
 }
 

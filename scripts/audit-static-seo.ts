@@ -186,7 +186,7 @@ if (
 }
 
 const analytics = await readFile(path.join(ROOT, 'src', 'lib', 'analytics.ts'), 'utf8');
-for (const token of ['import.meta.env.PROD', 'VITE_GA_MEASUREMENT_ID', 'googletagmanager.com/gtag/js', 'send_page_view: false', 'generate_lead', 'contact_whatsapp', 'form_submit', 'contact_phone', 'page_view']) {
+for (const token of ['import.meta.env.PROD', 'mudanzasmiranda.com.ar', 'VITE_GA_MEASUREMENT_ID', 'googletagmanager.com/gtag/js', 'send_page_view: false', 'generate_lead', 'contact_whatsapp', 'form_submit', 'contact_phone', 'page_view']) {
   if (!analytics.includes(token)) throw new Error('analytics.ts: missing GA4 contract ' + token);
 }
 
