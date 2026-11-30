@@ -89,7 +89,7 @@ async function queryGoogleCalendar(date: string) {
   } as const;
 }
 
-export default async function handler(request: Request) {
+export async function GET(request: Request) {
   if (request.method !== 'GET') {
     return json({ error: 'Method not allowed' }, 405);
   }
