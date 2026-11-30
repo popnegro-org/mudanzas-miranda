@@ -4,14 +4,16 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { destinations } from '../src/data/destinations';
 import { servicePages } from '../src/data/seoPages';
-import { faqs } from '../src/data/staticData';
-import { getLocalContent } from '../src/data/localContent';
 import { getServiceFaqs } from '../src/data/serviceFaqs';
+import { loadEnv } from 'vite';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
 const DIST = path.join(ROOT, 'dist');
 const HTML_ROOT = existsSync(path.join(DIST, 'index.html')) ? DIST : ROOT;
+const buildEnv = loadEnv('production', ROOT, 'VITE_');
+const gaMeasurementId = process.env.VITE_GA_MEASUREMENT_ID?.trim() || buildEnv.VITE_GA_MEASUREMENT_ID?.trim();
+const gscVerification = process.env.VITE_GSC_VERIFICATION?.trim() || buildEnv.VITE_GSC_VERIFICATION?.trim();
 const SITE_URL = 'https://www.mudanzasmiranda.com.ar';
 const CANONICAL_ORIGIN = new URL(SITE_URL).origin;
 const EXCLUDED_SERVICE_SLUGS = new Set(['mudanzas-combinadas', 'logistica-integral']);
@@ -49,7 +51,7 @@ const required = (html: string, pattern: RegExp, label: string, page: string) =>
   if (!pattern.test(html)) throw new Error(page + ': missing ' + label);
 };
 
-const escapeRegex = (value: string) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const escapeRegex = (value: string) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\const escapeRegex = (value: string) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');');
 
 async function sitemapPaths(file: string): Promise<Set<string>> {
   const xml = await readFile(file, 'utf8');
@@ -173,8 +175,7 @@ for (const token of ['import.meta.env.PROD', 'VITE_GA_MEASUREMENT_ID', 'googleta
 }
 
 if (HTML_ROOT === DIST) {
-  const verification = process.env.VITE_GSC_VERIFICATION?.trim();
-  if (verification) {
+  if (gscVerification) {
     for (const page of pages) {
       const html = await readFile(fileFor(page), 'utf8');
       if (!html.includes('name="google-site-verification"')) throw new Error(page + ': GSC verification meta missing from dist');
@@ -185,7 +186,7 @@ if (HTML_ROOT === DIST) {
   const javascript = assets.filter((file) => file.endsWith('.js'));
   if (javascript.length === 0) throw new Error('dist/assets: no JavaScript bundles found');
   const bundleContents = await Promise.all(javascript.map((file) => readFile(path.join(assetsDir, file), 'utf8')));
-  if (!bundleContents.some((content) => content.includes('googletagmanager.com/gtag/js'))) {
+  if (gaMeasurementId && !bundleContents.some((content) => content.includes('googletagmanager.com/gtag/js'))) {
     throw new Error('dist/assets: GA4 asynchronous loader missing from production bundles');
   }
 }
