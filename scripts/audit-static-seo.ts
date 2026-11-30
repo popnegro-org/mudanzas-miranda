@@ -51,7 +51,7 @@ const required = (html: string, pattern: RegExp, label: string, page: string) =>
   if (!pattern.test(html)) throw new Error(page + ': missing ' + label);
 };
 
-const escapeRegex = (value: string) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\const escapeRegex = (value: string) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');');
+const escapeRegex = (value: string) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 async function sitemapPaths(file: string): Promise<Set<string>> {
   const xml = await readFile(file, 'utf8');
