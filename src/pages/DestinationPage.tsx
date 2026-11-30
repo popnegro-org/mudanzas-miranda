@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { Truck, Phone, MapPin, Home, Building, Users, Package, Warehouse, CheckCircle2 } from 'lucide-react';
+import { Truck, Phone, MapPin, Home, Building, Users, Package, Warehouse, CheckCircle2, type LucideIcon } from 'lucide-react';
 import { services, faqs, testimonials } from '../data/staticData';
 import { servicePages } from '../data/seoPages';
 import { destinations } from '../data/destinations';
@@ -9,7 +9,7 @@ import FleetShowcase from '../components/FleetShowcase';
 import PageFaq from '../components/PageFaq';
 import { getLocalContent } from '../data/localContent';
 
-const IconMap: Record<string, React.ComponentType<any>> = { Home, Building, Users, Package, Warehouse, Truck };
+const IconMap: Record<string, LucideIcon> = { Home, Building, Users, Package, Warehouse, Truck };
 
 interface DestinationPageProps { currentDestination: (typeof destinations)[number]; activePage: string; handleNavigation: (slug: string) => void; }
 export default function DestinationPage({ currentDestination, activePage, handleNavigation }: DestinationPageProps) {

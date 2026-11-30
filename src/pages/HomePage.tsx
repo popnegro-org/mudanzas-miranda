@@ -1,6 +1,6 @@
 import React, { lazy, Suspense } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { Award, Truck, Locate, ChevronDown, Phone, MapPin, ArrowRight, Home, Building, Users, Package, ArrowLeft, ChevronLeft, ChevronRight, Search, X } from 'lucide-react';
+import { Award, Truck, Locate, ChevronDown, Phone, MapPin, ArrowRight, Home, Building, Users, Package, ArrowLeft, ChevronLeft, ChevronRight, Search, X, type LucideIcon } from 'lucide-react';
 import { services, faqs } from '../data/staticData';
 import { HERO_CAROUSEL_SLIDES } from '../config/site';
 import { servicePages } from '../data/seoPages';
@@ -13,7 +13,7 @@ import FleetShowcase from '../components/FleetShowcase';
 
 const QuoteForm = lazy(() => import('../components/QuoteForm'));
 
-const IconMap: Record<string, React.ComponentType<any>> = { Home, Building, Users, Package, Truck };
+const IconMap: Record<string, LucideIcon> = { Home, Building, Users, Package, Truck };
 const HOME_SERVICE_EXCLUDED_IDS = new Set(['combinada', 'logistica']);
 const homeServices = services.filter((service) => !HOME_SERVICE_EXCLUDED_IDS.has(service.id));
 

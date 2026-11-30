@@ -169,6 +169,13 @@ for (const [label, content] of [['llms.txt', llms], ['llms-full.txt', llmsFull]]
   }
 }
 
+for (const pageFile of ['HomePage.tsx', 'ServicePage.tsx', 'DestinationPage.tsx']) {
+  const source = await readFile(path.join(ROOT, 'src', 'pages', pageFile), 'utf8');
+  if (/ComponentType\\s*<\\s*any\\s*>/.test(source)) {
+    throw new Error(pageFile + ': replace explicit any component types with concrete icon/component types');
+  }
+}
+
 const homepage = await readFile(path.join(ROOT, 'src', 'pages', 'HomePage.tsx'), 'utf8');
 if (
   homepage.includes('AggregateRating') ||
