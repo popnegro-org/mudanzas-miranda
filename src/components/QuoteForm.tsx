@@ -213,8 +213,12 @@ export default function QuoteForm({ destinationName, initialService }: QuoteForm
     trackEvent('whatsapp_click', { source: 'quote_form', service: formData.service });
     let opened = false;
     try {
-      const popup = window.open(url, '_blank', 'noopener,noreferrer');
-      opened = Boolean(popup && !popup.closed);
+      const popup = window.open(url, '_blank');
+      if (popup) {
+        // Detach the new tab immediately while retaining a handle to detect popup blocking.
+        popup.opener = null;
+        opened = !popup.closed;
+      }
     } catch {
       opened = false;
     }
