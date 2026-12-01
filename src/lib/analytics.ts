@@ -2,7 +2,6 @@ export type AnalyticsEvent =
   | 'whatsapp_click'
   | 'quote_start'
   | 'quote_submit'
-  | 'availability_check'
   | 'phone_click'
   | 'email_click'
   | 'service_view'

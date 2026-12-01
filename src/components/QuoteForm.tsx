@@ -1,7 +1,5 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { checkAvailability } from '../availability/client';
-import type { AvailabilityResult } from '../availability/types';
 import { ArrowRight, ArrowLeft, Locate, CheckCircle2, Phone, User, Calendar, MapPin, Briefcase, ChevronDown, FileText, ExternalLink, Copy, Loader2 } from 'lucide-react';
 import { trackEvent } from '../lib/analytics';
 import { useAddressAutocomplete, reverseGeocode } from '../lib/addressAutocomplete';
@@ -60,8 +58,6 @@ export default function QuoteForm({ destinationName, initialService }: QuoteForm
   const [whatsappOpened, setWhatsappOpened] = useState(false);
   const [copyFeedback, setCopyFeedback] = useState<string | undefined>();
   const successRef = useRef<HTMLElement | null>(null);
-  const [availability, setAvailability] = useState<AvailabilityResult | null>(null);
-  const [isCheckingAvailability, setIsCheckingAvailability] = useState(false);
   const [geolocationError, setGeolocationError] = useState<string | undefined>();
 
   const setOriginAddress = useCallback((value: string) => {
@@ -135,16 +131,6 @@ export default function QuoteForm({ destinationName, initialService }: QuoteForm
     }
   }, [step]);
 
-  useEffect(() => {
-    let cancelled = false;
-    if (!formData.date) { setAvailability(null); return; }
-    setIsCheckingAvailability(true);
-    trackEvent('availability_check', { service: formData.service, date: formData.date });
-    checkAvailability({ date: formData.date, service: formData.service })
-      .then((result) => { if (!cancelled) setAvailability(result); })
-      .finally(() => { if (!cancelled) setIsCheckingAvailability(false); });
-    return () => { cancelled = true; };
-  }, [formData.date, formData.service]);
 
   const formatPhoneNumber = (value: string): string => {
     const digits = value.replace(/\D/g, '').slice(0, 10);
@@ -198,7 +184,6 @@ export default function QuoteForm({ destinationName, initialService }: QuoteForm
     if (!formData.phone.trim()) newErrors.phone = 'El teléfono es obligatorio.';
     else if (!/^\d{7,15}$/.test(formData.phone.replace(/\s/g, ''))) newErrors.phone = 'Ingrese un número de teléfono válido.';
     if (!formData.date) newErrors.date = 'La fecha es obligatoria.';
-    else if (availability?.status === 'unavailable') newErrors.date = 'La fecha seleccionada no presenta disponibilidad en la agenda.';
     setErrors(newErrors);
     if (Object.keys(newErrors).length > 0) {
       window.requestAnimationFrame(() => focusFirstError(newErrors));
@@ -224,12 +209,16 @@ export default function QuoteForm({ destinationName, initialService }: QuoteForm
     const message = buildWhatsappMessage();
     const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
     setWhatsappUrl(url);
-    trackEvent('quote_submit', { service: formData.service, destination: formData.destination, availability: availability?.status ?? 'unknown' });
+    trackEvent('quote_submit', { service: formData.service, destination: formData.destination });
     trackEvent('whatsapp_click', { source: 'quote_form', service: formData.service });
     let opened = false;
     try {
-      const popup = window.open(url, '_blank', 'noopener,noreferrer');
-      opened = Boolean(popup && !popup.closed);
+      const popup = window.open(url, '_blank');
+      if (popup) {
+        // Detach the new tab immediately while retaining a handle to detect popup blocking.
+        popup.opener = null;
+        opened = !popup.closed;
+      }
     } catch {
       opened = false;
     }
@@ -405,6 +394,7 @@ export default function QuoteForm({ destinationName, initialService }: QuoteForm
                 <input id="quote-date" type="date" name="date" autoComplete="off" value={formData.date} onChange={handleChange} min={today} aria-invalid={Boolean(errors.date)} aria-describedby={errors.date ? 'quote-date-error' : undefined} className={`${inputClass(errors.date)} pl-10`} />
               </div>
               {errors.date && <p id="quote-date-error" role="alert" className="text-red-500 text-xs mt-1">{errors.date}</p>}
+              <p className="mt-2 text-xs leading-relaxed text-ink-secondary">La fecha es orientativa y será confirmada por nuestro equipo al revisar tu solicitud.</p>
             </div>
 
             <div className="flex justify-between items-center">
