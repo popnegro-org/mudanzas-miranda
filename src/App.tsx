@@ -52,7 +52,7 @@ export default function App() {
   return (
     <div className="min-h-screen bg-background text-ink-secondary flex flex-col font-sans selection:bg-brand selection:text-white w-full overflow-x-hidden">
       <SEO title={pageTitle} description={pageDescription} canonicalUrl={pageCanonical} indexable={pageIndexable} isLocalPage={!!currentDestination} destinationData={currentDestination} serviceData={currentService} />
-      <Header
+      {activePage && <Header
         logoSrc="/img/brand-dark.png"
         logoAlt="Mudanzas Miranda"
         homeHref="/"
@@ -65,8 +65,8 @@ export default function App() {
         ctaHref="/#form"
         onNavigate={handleNavigation}
         onCtaClick={handleHeaderCta}
-      />
-      <main className="grow min-h-[60vh] pt-17.5 sm:pt-19.5">
+      />}
+      <main className={`grow min-h-[60vh] ${activePage ? "pt-17.5 sm:pt-19.5" : "pt-0"}`}>
         {!activePage ? (
           <ServerOutagePage />
         ) : (
@@ -85,7 +85,7 @@ export default function App() {
           </Suspense>
         )}
       </main>
-      <Footer
+      {activePage && <Footer
         brandName="Mudanzas Miranda"
         description="Mudanzas Miranda es una empresa de mudanzas en Mendoza con más de 20 años de experiencia en mudanzas residenciales, comerciales y acarreos profesionales en Mendoza."
         contact={
@@ -120,8 +120,8 @@ export default function App() {
         onNavigate={(href) => {
           handleNavigation(href);
         }}
-      />
-      <FloatingWhatsApp />
+      />}
+      {activePage && <FloatingWhatsApp />}
     </div>
   );
 }
