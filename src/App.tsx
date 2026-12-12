@@ -2,13 +2,12 @@ import React, { lazy, Suspense, useEffect } from 'react';
 import { trackEvent, trackPageView } from './lib/analytics';
 import { destinations } from './data/destinations';
 import { servicePages } from './data/seoPages';
-import { getPageSeo, useAppRouting, useHeroCarousel, useHomePageState } from './app';
-import { HERO_CAROUSEL_SLIDES } from './config/site';
+import { getPageSeo, useAppRouting } from './app';
 import SEO from './components/SEO';
 import Header from './theme/components/Header';
 import Footer from './theme/components/Footer';
 import FloatingWhatsApp from './components/FloatingWhatsApp';
-import HomePage from './pages/HomePage';
+import ServerOutagePage from './pages/ServerOutagePage';
 
 const AboutPage = lazy(() => import('./pages/AboutPage'));
 const ServicePage = lazy(() => import('./pages/ServicePage'));
@@ -22,13 +21,6 @@ const FOOTER_EXCLUDED_SERVICE_SLUGS = new Set([
 ]);
 
 export default function App() {
-  const {
-    activeServiceTab, setActiveServiceTab,
-    openFaq, setOpenFaq,
-    destSearch, setDestSearch,
-    filteredDestinations, regions,
-  } = useHomePageState();
-  const { heroIndex, setHeroIndex, previous: previousHero, next: nextHero } = useHeroCarousel(HERO_CAROUSEL_SLIDES.length);
   const { activePage, currentDestination, currentService, navigate: handleNavigation } = useAppRouting();
 
   const { title: pageTitle, description: pageDescription, canonicalUrl: pageCanonical, indexable: pageIndexable = true } = getPageSeo(
@@ -76,7 +68,7 @@ export default function App() {
       />
       <main className="grow min-h-[60vh] pt-17.5 sm:pt-19.5">
         {!activePage ? (
-          <HomePage activeServiceTab={activeServiceTab} setActiveServiceTab={setActiveServiceTab} openFaq={openFaq} setOpenFaq={setOpenFaq} destSearch={destSearch} setDestSearch={setDestSearch} filteredDestinations={filteredDestinations} regions={regions} handleNavigation={handleNavigation} heroIndex={heroIndex} setHeroIndex={setHeroIndex} previousHero={previousHero} nextHero={nextHero} />
+          <ServerOutagePage />
         ) : (
           <Suspense fallback={<div className="flex min-h-[30vh] items-start justify-center pt-10 text-ink-subtle" role="status" aria-live="polite">Cargando…</div>}>
             {activePage === 'nosotros' ? (
