@@ -2,12 +2,13 @@ import React, { lazy, Suspense, useEffect } from 'react';
 import { trackEvent, trackPageView } from './lib/analytics';
 import { destinations } from './data/destinations';
 import { servicePages } from './data/seoPages';
-import { getPageSeo, useAppRouting } from './app';
+import { getPageSeo, useAppRouting, useHeroCarousel, useHomePageState } from './app';
+import { HERO_CAROUSEL_SLIDES } from './config/site';
 import SEO from './components/SEO';
 import Header from './theme/components/Header';
 import Footer from './theme/components/Footer';
 import FloatingWhatsApp from './components/FloatingWhatsApp';
-import ServerOutagePage from './pages/ServerOutagePage';
+import HomePage from './pages/HomePage';
 
 const AboutPage = lazy(() => import('./pages/AboutPage'));
 const ServicePage = lazy(() => import('./pages/ServicePage'));
@@ -21,6 +22,13 @@ const FOOTER_EXCLUDED_SERVICE_SLUGS = new Set([
 ]);
 
 export default function App() {
+  const {
+    activeServiceTab, setActiveServiceTab,
+    openFaq, setOpenFaq,
+    destSearch, setDestSearch,
+    filteredDestinations, regions,
+  } = useHomePageState();
+  const { heroIndex, setHeroIndex, previous: previousHero, next: nextHero } = useHeroCarousel(HERO_CAROUSEL_SLIDES.length);
   const { activePage, currentDestination, currentService, navigate: handleNavigation } = useAppRouting();
 
   const { title: pageTitle, description: pageDescription, canonicalUrl: pageCanonical, indexable: pageIndexable = true } = getPageSeo(
@@ -52,7 +60,7 @@ export default function App() {
   return (
     <div className="min-h-screen bg-background text-ink-secondary flex flex-col font-sans selection:bg-brand selection:text-white w-full overflow-x-hidden">
       <SEO title={pageTitle} description={pageDescription} canonicalUrl={pageCanonical} indexable={pageIndexable} isLocalPage={!!currentDestination} destinationData={currentDestination} serviceData={currentService} />
-      {activePage && <Header
+      <Header
         logoSrc="/img/brand-dark.png"
         logoAlt="Mudanzas Miranda"
         homeHref="/"
@@ -65,10 +73,10 @@ export default function App() {
         ctaHref="/#form"
         onNavigate={handleNavigation}
         onCtaClick={handleHeaderCta}
-      />}
-      <main className={`grow min-h-[60vh] ${activePage ? "pt-17.5 sm:pt-19.5" : "pt-0"}`}>
+      />
+      <main className="grow min-h-[60vh] pt-17.5 sm:pt-19.5">
         {!activePage ? (
-          <ServerOutagePage />
+          <HomePage activeServiceTab={activeServiceTab} setActiveServiceTab={setActiveServiceTab} openFaq={openFaq} setOpenFaq={setOpenFaq} destSearch={destSearch} setDestSearch={setDestSearch} filteredDestinations={filteredDestinations} regions={regions} handleNavigation={handleNavigation} heroIndex={heroIndex} setHeroIndex={setHeroIndex} previousHero={previousHero} nextHero={nextHero} />
         ) : (
           <Suspense fallback={<div className="flex min-h-[30vh] items-start justify-center pt-10 text-ink-subtle" role="status" aria-live="polite">Cargando…</div>}>
             {activePage === 'nosotros' ? (
@@ -85,7 +93,7 @@ export default function App() {
           </Suspense>
         )}
       </main>
-      {activePage && <Footer
+      <Footer
         brandName="Mudanzas Miranda"
         description="Mudanzas Miranda es una empresa de mudanzas en Mendoza con más de 20 años de experiencia en mudanzas residenciales, comerciales y acarreos profesionales en Mendoza."
         contact={
@@ -120,8 +128,8 @@ export default function App() {
         onNavigate={(href) => {
           handleNavigation(href);
         }}
-      />}
-      {activePage && <FloatingWhatsApp />}
+      />
+      <FloatingWhatsApp />
     </div>
   );
 }
