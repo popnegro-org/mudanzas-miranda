@@ -61,9 +61,6 @@ export default function ServerOutagePage() {
           <span aria-hidden="true">·</span>
           <span>Mudanzas Miranda</span>
         </div>
-        <p className="mt-6 text-[10px] uppercase tracking-[0.16em] text-white/25">
-          Pantalla de simulación de indisponibilidad
-        </p>
       </section>
     </main>
   );
