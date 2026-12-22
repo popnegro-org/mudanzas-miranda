@@ -63,7 +63,7 @@ export function loadGoogleMaps(): Promise<void> {
 
   if (googleMapsPromise) return googleMapsPromise;
 
-  googleMapsPromise = new Promise((resolve, reject) => {
+  googleMapsPromise = new Promise<void>((resolve, reject) => {
     const existing = document.querySelector<HTMLScriptElement>('script[data-google-maps="places"]');
 
     if (existing) {
