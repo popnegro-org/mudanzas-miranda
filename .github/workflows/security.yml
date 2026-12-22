@@ -22,13 +22,47 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Gitleaks
+      - name: Gitleaks full repository history
+        id: gitleaks
+        continue-on-error: true
         run: >-
           docker run --rm
           -v "${{ github.workspace }}:/repo"
           -w /repo
           ghcr.io/gitleaks/gitleaks:v8.30.1
-          git --log-opts="--all" --redact=100 --exit-code 1 .
+          git --log-opts="--all" --redact=100
+          --report-format=json --report-path=/repo/.gitleaks-report.json
+          --exit-code 1 .
+
+      - name: Summarize findings without secret values
+        if: always()
+        run: |
+          node --input-type=module <<'NODE'
+          import { readFileSync, existsSync } from 'node:fs';
+          const path = '.gitleaks-report.json';
+          if (!existsSync(path)) {
+            console.log('Gitleaks report not generated.');
+            process.exit(0);
+          }
+          const findings = JSON.parse(readFileSync(path, 'utf8'));
+          const safe = findings.map(({ RuleID, File, Commit, Author, Date, Description, Fingerprint, StartLine, EndLine, Tags }) => ({
+            rule: RuleID,
+            file: File,
+            commit: Commit,
+            author: Author,
+            date: Date,
+            description: Description,
+            fingerprint: Fingerprint,
+            startLine: StartLine,
+            endLine: EndLine,
+            tags: Tags,
+          }));
+          console.log(JSON.stringify(safe, null, 2));
+          NODE
+
+      - name: Enforce Gitleaks result
+        if: steps.gitleaks.outcome == 'failure'
+        run: exit 1
 
   codeql:
     name: CodeQL
