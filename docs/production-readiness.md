@@ -13,11 +13,11 @@
 - Do not emit or mark `generate_lead` as a confirmed conversion until the business can verify that a lead was actually received.
 - The quote confirmation UI must instruct visitors to review and send the prepared WhatsApp message.
 
-## Availability
-The quote form currently collects an estimated date only. There is no Google Calendar availability API in this repository. Do not present a selected date as available or confirmed. A real availability integration requires a server-side Vercel Function and private Google credentials configured as server environment variables.
+## Quote date
+The quote form collects an estimated date only. The date is indicative and is not a confirmed availability or booking. The PMV does not connect to Google Calendar and does not require calendar credentials.
 
 ## Google Maps
-The Maps JavaScript API key is necessarily visible in the browser when configured with a `VITE_*` variable. Restrict it by production HTTP referrer and enabled APIs in Google Cloud. Never place Google Calendar service-account credentials in frontend code or `VITE_*` variables.
+The Maps JavaScript API key is necessarily visible in the browser when configured with a `VITE_*` variable. Restrict it by production HTTP referrer and enabled APIs in Google Cloud. Maps remains limited to address autocomplete and reverse geocoding in the quote form; manual address entry remains available.
 
 ## Build tooling security
 Vite is pinned to the patched 8.3.8 release with its compatible Rolldown 1.2.18 and Lightning CSS dependency graph. Keep the lockfile synchronized with exact dependency ranges; `npm ci` is the acceptance gate, followed by `npm audit --audit-level=high`.
