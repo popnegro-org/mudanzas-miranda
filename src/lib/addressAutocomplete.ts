@@ -80,6 +80,9 @@ export function loadGoogleMaps(): Promise<void> {
     script.onload = () => resolve();
     script.onerror = () => reject(new Error('Google Maps API could not be loaded.'));
     document.head.appendChild(script);
+  }).catch((error: unknown) => {
+    googleMapsPromise = null;
+    throw error;
   });
 
   return googleMapsPromise;
@@ -194,6 +197,7 @@ export function useAddressAutocomplete({
         onChangeRef.current(address);
         clearSuggestions();
         input.focus();
+        if (places) sessionToken = new places.AutocompleteSessionToken();
       } catch {
         const fallback = prediction.text.toString();
         input.value = fallback;
@@ -245,6 +249,7 @@ export function useAddressAutocomplete({
         clearSuggestions();
         return;
       }
+      clearSuggestions();
 
       debounceTimeout = window.setTimeout(async () => {
         try {
@@ -283,6 +288,7 @@ export function useAddressAutocomplete({
     };
 
     const handleBlur = () => {
+      requestId += 1;
       window.setTimeout(clearSuggestions, 150);
     };
 
