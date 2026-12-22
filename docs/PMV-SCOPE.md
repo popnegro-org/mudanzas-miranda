@@ -17,7 +17,7 @@ Estas integraciones apoyan directamente contacto, calidad de la solicitud, medic
 
 ## Integraciones eliminadas
 
-- **Instagram/Spectragram:** no se integra feed, API, token ni widget. Tampoco se enlaza Instagram desde el footer.
+- **Instagram:** se conserva el enlace oficial en el footer y en los datos estructurados `sameAs` como perfil social de la empresa. No se integra feed, API, token de acceso ni widget Spectragram.
 - **Google Calendar:** no hay disponibilidad en tiempo real, reservas ni sincronización de agenda. La fecha ingresada es orientativa y debe confirmarse por el canal comercial.
 
 ## Fuera del PMV
