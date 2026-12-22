@@ -1,4 +1,4 @@
-import { ServicePage } from '../types';
+import { ServicePage } from '../types.ts';
 
 export const servicePages: ServicePage[] = [
   {
