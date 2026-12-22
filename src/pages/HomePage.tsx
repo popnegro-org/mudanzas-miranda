@@ -5,6 +5,7 @@ import { services, faqs } from '../data/staticData';
 import { HERO_CAROUSEL_SLIDES } from '../config/site';
 import { servicePages } from '../data/seoPages';
 import { trackEvent } from '../lib/analytics';
+import { getWhatsAppUrl } from '../config/contact';
 import { destinations } from '../data/destinations';
 import FormSection from '../theme/components/FormSection';
 import Hero from '../theme/components/Hero';
@@ -41,7 +42,7 @@ export default function HomePage(props: HomePageProps) {
         }
         secondaryAction={
           <a
-            href="https://wa.me/542615130910"
+            href={getWhatsAppUrl()}
             onClick={() => trackEvent('whatsapp_click', { source: 'hero_cta' })}
             target="_blank"
             rel="noopener noreferrer"
