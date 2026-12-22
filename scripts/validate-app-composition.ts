@@ -1,18 +1,21 @@
 import { destinations } from '../src/data/destinations';
 import { servicePages } from '../src/data/seoPages';
+import { readFile } from 'node:fs/promises';
 import { getPageSeo } from '../src/app/getPageSeo';
 
 const routeCases = [
   { path: '/', slug: '' },
   { path: '/nosotros.html', slug: 'nosotros' },
-  ...(destinations.slice(0, 2).map((destination) => ({
+  { path: '/destinos.html', slug: 'destinos' },
+  { path: '/servicios.html', slug: 'servicios' },
+  ...destinations.map((destination) => ({
     path: `/mudanzas-mendoza/${destination.slug}.html`,
     slug: destination.slug,
-  }))),
-  ...(servicePages.slice(0, 2).map((service) => ({
+  })),
+  ...servicePages.map((service) => ({
     path: `/servicios/${service.slug}.html`,
     slug: service.slug,
-  }))),
+  })),
 ];
 
 for (const route of routeCases) {
@@ -25,4 +28,12 @@ for (const route of routeCases) {
   }
 }
 
-console.log(`App composition contracts validated: ${routeCases.length} route cases.`);
+const appSource = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
+if (!appSource.includes("import HomePage from './pages/HomePage'")) {
+  throw new Error('Homepage component must be mounted for the root route.');
+}
+if (appSource.includes('ServerOutagePage')) {
+  throw new Error('Server outage simulation must not replace the commercial homepage.');
+}
+
+console.log(`App composition contracts validated: ${routeCases.length} route cases and commercial homepage mount.`);
