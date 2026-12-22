@@ -140,10 +140,17 @@ export function useAddressAutocomplete({
     let places: GoogleMapsPlacesLibrary | null = null;
     let sessionToken: unknown;
     let requestId = 0;
+    let debounceTimeout: number | undefined;
+    let activeIndex = -1;
+    let predictions: GoogleMapsPlacePrediction[] = [];
 
     const suggestionsContainer = document.createElement('div');
     suggestionsContainer.id = `${idPrefix}-suggestions`;
     suggestionsContainer.role = 'listbox';
+    input.setAttribute('role', 'combobox');
+    input.setAttribute('aria-autocomplete', 'list');
+    input.setAttribute('aria-controls', suggestionsContainer.id);
+    input.setAttribute('aria-expanded', 'false');
     suggestionsContainer.className =
       'absolute left-0 right-0 top-full z-20 mt-1 max-h-56 overflow-auto rounded-xl border border-line bg-surface shadow-lg';
     suggestionsContainer.hidden = true;
@@ -160,6 +167,22 @@ export function useAddressAutocomplete({
     const clearSuggestions = () => {
       suggestionsContainer.innerHTML = '';
       suggestionsContainer.hidden = true;
+      predictions = [];
+      activeIndex = -1;
+      input.setAttribute('aria-expanded', 'false');
+      input.removeAttribute('aria-activedescendant');
+    };
+
+    const setActiveOption = (nextIndex: number) => {
+      if (!predictions.length) return;
+      activeIndex = Math.max(0, Math.min(nextIndex, predictions.length - 1));
+      const options = suggestionsContainer.querySelectorAll<HTMLElement>('[role="option"]');
+      options.forEach((option, index) => option.setAttribute('aria-selected', String(index === activeIndex)));
+      const activeOption = options[activeIndex];
+      if (activeOption) {
+        input.setAttribute('aria-activedescendant', activeOption.id);
+        activeOption.scrollIntoView({ block: 'nearest' });
+      }
     };
 
     const selectSuggestion = async (prediction: GoogleMapsPlacePrediction) => {
@@ -181,9 +204,10 @@ export function useAddressAutocomplete({
 
     const renderSuggestions = (suggestions: GoogleMapsSuggestion[]) => {
       clearSuggestions();
-      const predictions = suggestions
+      predictions = suggestions
         .map((item) => item.placePrediction)
         .filter((item): item is GoogleMapsPlacePrediction => Boolean(item));
+      activeIndex = -1;
 
       if (!predictions.length) {
         suggestionsContainer.hidden = true;
@@ -195,6 +219,7 @@ export function useAddressAutocomplete({
         button.type = 'button';
         button.role = 'option';
         button.tabIndex = -1;
+        button.setAttribute('aria-selected', 'false');
         button.id = `${idPrefix}-option-${index}`;
         button.className =
           'block w-full border-b border-line px-4 py-3 text-left text-sm text-ink last:border-b-0 hover:bg-background-soft focus:bg-background-soft focus:outline-none';
@@ -207,34 +232,53 @@ export function useAddressAutocomplete({
       });
 
       suggestionsContainer.hidden = false;
+      input.setAttribute('aria-expanded', 'true');
     };
 
-    const handleInput = async () => {
-      const raw = input.value;
-      onChangeRef.current(raw);
-
-      const query = raw.trim();
+    const handleInput = () => {
+      const query = input.value.trim();
+      onChangeRef.current(input.value);
       const currentRequestId = ++requestId;
+      if (debounceTimeout !== undefined) window.clearTimeout(debounceTimeout);
 
       if (query.length < 3 || !places) {
         clearSuggestions();
         return;
       }
 
-      try {
-        const { suggestions } = await places.AutocompleteSuggestion.fetchAutocompleteSuggestions({
-          input: query,
-          includedRegionCodes: ['ar'],
-          language: 'es',
-          region: 'ar',
-          sessionToken,
-        });
+      debounceTimeout = window.setTimeout(async () => {
+        try {
+          const { suggestions } = await places!.AutocompleteSuggestion.fetchAutocompleteSuggestions({
+            input: query,
+            includedRegionCodes: ['ar'],
+            language: 'es',
+            region: 'ar',
+            sessionToken,
+          });
 
-        if (!cancelled && currentRequestId === requestId) {
-          renderSuggestions(suggestions);
+          if (!cancelled && currentRequestId === requestId) renderSuggestions(suggestions);
+        } catch {
+          if (!cancelled && currentRequestId === requestId) clearSuggestions();
         }
-      } catch {
-        if (!cancelled) clearSuggestions();
+      }, 300);
+    };
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        clearSuggestions();
+        return;
+      }
+      if (!predictions.length) return;
+      if (event.key === 'ArrowDown') {
+        event.preventDefault();
+        setActiveOption(activeIndex < 0 ? 0 : Math.min(activeIndex + 1, predictions.length - 1));
+      } else if (event.key === 'ArrowUp') {
+        event.preventDefault();
+        setActiveOption(activeIndex < 0 ? predictions.length - 1 : Math.max(activeIndex - 1, 0));
+      } else if (event.key === 'Enter' && activeIndex >= 0) {
+        event.preventDefault();
+        const selected = predictions[activeIndex];
+        if (selected) void selectSuggestion(selected);
       }
     };
 
@@ -251,6 +295,7 @@ export function useAddressAutocomplete({
         sessionToken = new places.AutocompleteSessionToken();
         input.addEventListener('input', handleInput);
         input.addEventListener('blur', handleBlur);
+        input.addEventListener('keydown', handleKeyDown);
       } catch {
         if (!cancelled) onErrorRef.current?.();
       }
@@ -262,6 +307,13 @@ export function useAddressAutocomplete({
       cancelled = true;
       input.removeEventListener('input', handleInput);
       input.removeEventListener('blur', handleBlur);
+      input.removeEventListener('keydown', handleKeyDown);
+      if (debounceTimeout !== undefined) window.clearTimeout(debounceTimeout);
+      input.removeAttribute('role');
+      input.removeAttribute('aria-autocomplete');
+      input.removeAttribute('aria-controls');
+      input.removeAttribute('aria-expanded');
+      input.removeAttribute('aria-activedescendant');
       suggestionsContainer.remove();
     };
   }, [idPrefix]);
