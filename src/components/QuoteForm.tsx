@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { ArrowRight, ArrowLeft, Locate, CheckCircle2, Phone, User, Calendar, MapPin, Briefcase, ChevronDown, FileText, ExternalLink, Copy, Loader2 } from 'lucide-react';
 import { trackEvent } from '../lib/analytics';
+import { getWhatsAppUrl } from '../config/contact';
 import { useAddressAutocomplete, reverseGeocode } from '../lib/addressAutocomplete';
 
 interface QuoteFormProps {
@@ -37,7 +38,6 @@ const FIELD_IDS: Record<keyof FormErrors, string> = {
   date: 'quote-date',
 };
 
-const WHATSAPP_NUMBER = '5492615130910';
 
 export default function QuoteForm({ destinationName, initialService }: QuoteFormProps) {
   const [step, setStep] = useState(1);
@@ -198,7 +198,9 @@ export default function QuoteForm({ destinationName, initialService }: QuoteForm
       guardamuebles: 'Guardamuebles', logistica: 'Logística y Distribución', combinada: 'Mudanza Combinada', otro: 'Otro',
     };
     const inventoryText = formData.inventory.trim() ? `\n*Detalles:* ${formData.inventory.trim()}` : '';
-    return `Hola! Quisiera cotizar una mudanza con los siguientes datos:\n*Origen:* ${formData.origin}\n*Destino:* ${formData.destination}\n*Servicio:* ${serviceMap[formData.service] || 'No especificado'}\n*Fecha:* ${new Date(formData.date.replace(/-/g, '/')).toLocaleDateString('es-AR')}\n*Nombre:* ${formData.name}\n*Teléfono:* ${formData.phone}${inventoryText}`;
+    const [year, month, day] = formData.date.split('-');
+    const formattedDate = `${day}/${month}/${year}`;
+    return `Hola! Quisiera cotizar una mudanza con los siguientes datos:\n*Origen:* ${formData.origin}\n*Destino:* ${formData.destination}\n*Servicio:* ${serviceMap[formData.service] || 'No especificado'}\n*Fecha:* ${formattedDate}\n*Nombre:* ${formData.name}\n*Teléfono:* ${formData.phone}${inventoryText}`;
   };
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -207,7 +209,7 @@ export default function QuoteForm({ destinationName, initialService }: QuoteForm
     if (!validateStep2()) return;
     setIsSubmitting(true);
     const message = buildWhatsappMessage();
-    const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+    const url = getWhatsAppUrl(message);
     setWhatsappUrl(url);
     trackEvent('quote_submit', { service: formData.service, destination: formData.destination });
     trackEvent('whatsapp_click', { source: 'quote_form', service: formData.service });
@@ -244,17 +246,25 @@ export default function QuoteForm({ destinationName, initialService }: QuoteForm
     setErrors((prev) => ({ ...prev, [name]: error }));
   };
 
-  const today = new Date().toISOString().split('T')[0];
+  const todayParts = Object.fromEntries(
+    new Intl.DateTimeFormat('en-CA', {
+      timeZone: 'America/Argentina/Mendoza',
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+    }).formatToParts(new Date()).map(({ type, value }) => [type, value]),
+  );
+  const today = `${todayParts.year}-${todayParts.month}-${todayParts.day}`;
 
   if (isSubmitted) {
     return (
       <section ref={successRef} id="quote-success" aria-live="polite" className="text-center bg-surface border border-line rounded-3xl p-12 max-w-2xl mx-auto shadow-lg shadow-ink/5">
         <CheckCircle2 className="w-16 h-16 text-green-500 mx-auto mb-4" aria-hidden="true" />
-        <h3 className="text-2xl font-bold text-ink mb-2">¡Solicitud en camino!</h3>
+        <h3 className="text-2xl font-bold text-ink mb-2">Continuá tu solicitud en WhatsApp</h3>
         <p className="text-ink-secondary mb-6">
           {whatsappOpened
-            ? 'Tu mensaje se está abriendo en WhatsApp. En breve, un asesor se pondrá en contacto contigo.'
-            : 'No pudimos abrir WhatsApp automáticamente. Usá el botón de abajo para continuar con tu solicitud.'}
+            ? 'WhatsApp se abrió con el mensaje preparado. Revisalo y presioná Enviar para que recibamos tu consulta.'
+            : 'No pudimos abrir WhatsApp automáticamente. Usá el botón de abajo para revisar y enviar tu mensaje.'}
         </p>
         <div className="flex flex-col sm:flex-row gap-3 justify-center items-center mb-4">
           {whatsappUrl && (

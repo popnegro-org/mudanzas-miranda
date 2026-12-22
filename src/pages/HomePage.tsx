@@ -5,6 +5,7 @@ import { services, faqs } from '../data/staticData';
 import { HERO_CAROUSEL_SLIDES } from '../config/site';
 import { servicePages } from '../data/seoPages';
 import { trackEvent } from '../lib/analytics';
+import { getWhatsAppUrl } from '../config/contact';
 import { destinations } from '../data/destinations';
 import FormSection from '../theme/components/FormSection';
 import Hero from '../theme/components/Hero';
@@ -41,7 +42,7 @@ export default function HomePage(props: HomePageProps) {
         }
         secondaryAction={
           <a
-            href="https://wa.me/542615130910"
+            href={getWhatsAppUrl()}
             onClick={() => trackEvent('whatsapp_click', { source: 'hero_cta' })}
             target="_blank"
             rel="noopener noreferrer"
@@ -88,7 +89,16 @@ export default function HomePage(props: HomePageProps) {
               </button>
               <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex items-center gap-2 z-10 bg-black/30 backdrop-blur-sm px-3 py-1.5 rounded-full border border-white/10">
                 {HERO_CAROUSEL_SLIDES.map((_, idx) => (
-                  <button key={idx} onClick={(e) => { e.preventDefault(); setHeroIndex(idx); }} className={`w-2 h-2 rounded-full transition-all duration-300 ${idx === heroIndex ? "bg-brand w-4" : "bg-white/50 hover:bg-white"}`} aria-label={`Ir a la imagen ${idx + 1}`} />
+                  <button
+                    key={idx}
+                    type="button"
+                    onClick={() => setHeroIndex(idx)}
+                    aria-label={`Ir a la imagen ${idx + 1}`}
+                    aria-pressed={idx === heroIndex}
+                    className="flex h-6 w-6 min-h-6 min-w-6 items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black/50"
+                  >
+                    <span aria-hidden="true" className={`h-2 rounded-full transition-all duration-300 ${idx === heroIndex ? 'w-4 bg-brand' : 'w-2 bg-white/70 hover:bg-white'}`} />
+                  </button>
                 ))}
               </div>
             </div>

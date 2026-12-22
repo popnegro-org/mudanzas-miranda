@@ -67,7 +67,7 @@ export default function Footer({
       </div>
 
       <div className="border-t border-line bg-background-soft py-6">
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 text-xs text-ink-subtle sm:flex-row sm:px-6 lg:px-8">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 text-xs text-ink-secondary sm:flex-row sm:px-6 lg:px-8">
           <div>{legal}</div>
           {socialLinks.length > 0 && (
             <nav aria-label="Redes sociales" className="flex items-center gap-4">

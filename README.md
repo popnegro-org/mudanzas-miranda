@@ -48,10 +48,6 @@ npm run build
 - WhatsApp: +54 261 513-0910
 - Email: info@mudanzasmiranda.com.ar
 
-## Producción
-
-El deploy de producción debe configurarse con las variables de entorno necesarias para la disponibilidad mediante Google Calendar. Nunca incorporar credenciales de Google al repositorio.
-
 ## SEO Local
 
 Los datos variables del Perfil de Empresa de Google, como la cantidad de reseñas, no se hardcodean en Schema.org. El sitio mantiene la entidad, dirección, teléfono, horarios y servicios consistentes con los datos comerciales validados y evita el uso de `AggregateRating` autocontrolado.
@@ -74,4 +70,4 @@ Configurar en el proyecto Vercel, en los entornos donde corresponda:
 | `VITE_GSC_VERIFICATION` | Contenido del token de verificación HTML de Search Console. |
 | `VITE_GOOGLE_MAPS_API_KEY` | Clave pública restringida por HTTP referrer para autocompletado de direcciones. |
 
-Las variables `VITE_*` quedan expuestas en el bundle del navegador: no colocar secretos ni credenciales privadas en ellas. Las credenciales de Google Calendar permanecen exclusivamente del lado servidor.
+Las variables `VITE_*` quedan expuestas en el bundle del navegador: no colocar secretos ni credenciales privadas en ellas. No se integra Google Calendar ni se requieren credenciales privadas de Google para el PMV.

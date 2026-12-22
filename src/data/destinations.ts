@@ -1,4 +1,4 @@
-import { Destination } from '../types';
+import { Destination } from '../types.ts';
 
 export const destinations: Destination[] = [
   {

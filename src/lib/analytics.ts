@@ -67,11 +67,11 @@ export function trackEvent(event: AnalyticsEvent, payload: AnalyticsPayload = {}
 
   switch (event) {
     case 'whatsapp_click':
-      sendEvent('generate_lead', { method: 'WhatsApp', ...payload });
       sendEvent('contact_whatsapp', payload);
       return;
     case 'quote_submit':
-      sendEvent('form_submit', { form_name: 'quote_request', ...payload });
+      // The form only prepares a WhatsApp message; it cannot confirm that the user sent it.
+      sendEvent('quote_request_prepared', { form_name: 'quote_request', ...payload });
       return;
     case 'phone_click':
       sendEvent('contact_phone', payload);
