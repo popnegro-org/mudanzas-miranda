@@ -19,6 +19,9 @@ The quote form currently collects an estimated date only. There is no Google Cal
 ## Google Maps
 The Maps JavaScript API key is necessarily visible in the browser when configured with a `VITE_*` variable. Restrict it by production HTTP referrer and enabled APIs in Google Cloud. Never place Google Calendar service-account credentials in frontend code or `VITE_*` variables.
 
+## Build tooling security
+Vite is pinned to the patched 8.3.8 release with its compatible Rolldown 1.2.18 and Lightning CSS dependency graph. Keep the lockfile synchronized with exact dependency ranges; `npm ci` is the acceptance gate, followed by `npm audit --audit-level=high`.
+
 ## Release requirements
 - Keep the commercial homepage mounted at `/`; the 503 simulation must not replace the production homepage.
 - Run the CI, SEO Technical Validation, Security and Lighthouse workflows on the final candidate commit.
