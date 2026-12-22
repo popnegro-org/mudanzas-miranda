@@ -89,7 +89,7 @@ export default function SEO({ title, description, canonicalUrl, isLocalPage = fa
         openingHoursSpecification: [
           { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], opens: '08:30', closes: '21:00' },
         ],
-        sameAs: ['https://www.facebook.com/mudanzasmiranda4'],
+        sameAs: ['https://www.facebook.com/mudanzasmiranda4', 'https://www.instagram.com/mudanzasmiranda/'],
         hasMap: 'https://www.google.com/maps/search/?api=1&query=-32.929482,-68.837296',
         contactPoint: [{ '@type': 'ContactPoint', telephone: '+542615130910', contactType: 'customer service', areaServed: 'AR', availableLanguage: ['es-AR'] }],
         areaServed: [
