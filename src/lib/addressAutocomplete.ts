@@ -289,6 +289,7 @@ export function useAddressAutocomplete({
 
     const handleBlur = () => {
       requestId += 1;
+      if (debounceTimeout !== undefined) window.clearTimeout(debounceTimeout);
       window.setTimeout(clearSuggestions, 150);
     };
 
