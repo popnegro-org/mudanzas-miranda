@@ -192,8 +192,21 @@ if (
 }
 
 const analytics = await readFile(path.join(ROOT, 'src', 'lib', 'analytics.ts'), 'utf8');
-for (const token of ['import.meta.env.PROD', 'mudanzasmiranda.com.ar', 'VITE_GA_MEASUREMENT_ID', 'googletagmanager.com/gtag/js', 'send_page_view: false', 'generate_lead', 'contact_whatsapp', 'form_submit', 'contact_phone', 'page_view']) {
+for (const token of ['import.meta.env.PROD', 'mudanzasmiranda.com.ar', 'VITE_GA_MEASUREMENT_ID', 'googletagmanager.com/gtag/js', 'send_page_view: false', 'quote_request_prepared', 'contact_whatsapp', 'contact_phone', 'page_view']) {
   if (!analytics.includes(token)) throw new Error('analytics.ts: missing GA4 contract ' + token);
+}
+if (analytics.includes("sendEvent('generate_lead'")) {
+  throw new Error('analytics.ts: do not count a prepared WhatsApp message as a confirmed lead');
+}
+
+const contactConfig = await readFile(path.join(ROOT, 'src', 'config', 'contact.ts'), 'utf8');
+for (const token of ["phoneE164: '+542615130910'", "whatsappNumber: '5492615130910'", 'function getWhatsAppUrl']) {
+  if (!contactConfig.includes(token)) throw new Error('contact.ts: missing contact contract ' + token);
+}
+for (const file of ['src/components/FloatingWhatsApp.tsx', 'src/pages/HomePage.tsx', 'src/pages/ServicePage.tsx', 'src/pages/DestinationPage.tsx', 'src/components/QuoteForm.tsx']) {
+  const source = await readFile(path.join(ROOT, file), 'utf8');
+  if (source.includes('wa.me/542615130910')) throw new Error(file + ': malformed WhatsApp international number');
+  if (!source.includes('getWhatsAppUrl')) throw new Error(file + ': WhatsApp URL must use centralized contact configuration');
 }
 
 if (HTML_ROOT === DIST) {

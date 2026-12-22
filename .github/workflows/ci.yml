@@ -35,6 +35,9 @@ jobs:
       - name: Static SEO audit
         run: npm run audit:static-seo
 
+      - name: GEO content audit
+        run: npm run audit:geo-content
+
       - name: Validate app composition
         run: npm run validate:app-composition
 

@@ -4,6 +4,7 @@ import { Truck, Phone, MapPin, Home, Building, Users, Package, Warehouse, CheckC
 import { services, faqs, testimonials } from '../data/staticData';
 import { servicePages } from '../data/seoPages';
 import { trackEvent } from '../lib/analytics';
+import { getWhatsAppUrl } from '../config/contact';
 import { destinations } from '../data/destinations';
 import FormSection from '../components/FormSection';
 import FleetShowcase from '../components/FleetShowcase';
@@ -46,7 +47,7 @@ export default function DestinationPage({ currentDestination, activePage, handle
                   <p className="text-base sm:text-lg text-ink-secondary leading-relaxed max-w-3xl mx-auto">{currentDestination?.heroSubheadline}</p>
                   <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
                     <a href="#form" className="w-full sm:w-auto flex items-center justify-center gap-2 bg-brand hover:bg-brand-dark text-white font-bold px-8 py-3.5 rounded-2xl shadow-lg shadow-brand/10 cursor-pointer transition-all">Solicitar Presupuesto</a>
-                    <a href={`https://wa.me/542615130910?text=Hola%20Mudanzas%20Miranda,%20quiero%20cotizar%20una%20mudanza%20para%20${encodeURIComponent(currentDestination?.name || '')}`} onClick={() => trackEvent('whatsapp_click', { source: 'destination_cta', destination: currentDestination?.name })} target="_blank" rel="noopener noreferrer" className="w-full sm:w-auto flex items-center justify-center gap-2 border border-line bg-surface hover:bg-background-soft text-ink font-semibold px-8 py-3.5 rounded-2xl cursor-pointer transition-all"><Phone className="w-5 h-5 text-brand" />Consultar por WhatsApp</a>
+                    <a href={getWhatsAppUrl(`Hola Mudanzas Miranda, quiero cotizar una mudanza para ${currentDestination?.name || ""}`)} onClick={() => trackEvent('whatsapp_click', { source: 'destination_cta', destination: currentDestination?.name })} target="_blank" rel="noopener noreferrer" className="w-full sm:w-auto flex items-center justify-center gap-2 border border-line bg-surface hover:bg-background-soft text-ink font-semibold px-8 py-3.5 rounded-2xl cursor-pointer transition-all"><Phone className="w-5 h-5 text-brand" />Consultar por WhatsApp</a>
                   </div>
                 </div>
               </section>

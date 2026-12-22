@@ -1,10 +1,11 @@
 import WhatsAppIcon from './WhatsAppIcon';
 import { trackEvent } from '../lib/analytics';
+import { getWhatsAppUrl } from '../config/contact';
 
 export default function FloatingWhatsApp() {
   return (
     <a
-      href="https://wa.me/542615130910?text=Hola%20Mudanzas%20Miranda!%20Quisiera%20consultar%20por%20un%20servicio%20de%20mudanza%20para%20Mendoza."
+      href={getWhatsAppUrl("Hola Mudanzas Miranda! Quisiera consultar por un servicio de mudanza para Mendoza.")}
       onClick={() => trackEvent('whatsapp_click', { source: 'floating_button' })}
       target="_blank"
       rel="noopener noreferrer"
