@@ -123,6 +123,7 @@ export default function App() {
         legal={<>© 2026 Mudanzas Miranda · Powered by <a href="https://wa.me/5492616706710">SmartWeb</a></>}
         socialLinks={[
           { label: 'Facebook', href: 'https://www.facebook.com/mudanzasmiranda4' },
+          { label: 'Instagram', href: 'https://www.instagram.com/mudanzasmiranda/' },
         ]}
         onNavigate={(href) => {
           handleNavigation(href);
